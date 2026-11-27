@@ -1,5 +1,5 @@
 import { Component, computed, ElementRef, inject, input, Renderer2, signal } from '@angular/core';
-import type { ContentImage, LatestVideo } from '../../core/content/content.schema';
+import type { ContentImage, Video } from '../../core/content/content.schema';
 import { Icon } from '../icon/icon';
 import { Picture } from '../picture/picture';
 
@@ -25,7 +25,7 @@ export class YoutubePlayer {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
 
-  readonly video = input.required<LatestVideo>();
+  readonly video = input.required<Video>();
   protected readonly playing = signal(false);
 
   protected readonly thumbnail = computed<ContentImage>(() => ({

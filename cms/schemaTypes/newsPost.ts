@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity';
-import { imageWithAlt, richText, slugField } from './fields';
+import { galleryPhoto, imageWithAlt, richText, slugField } from './fields';
 
 /** Keep in sync with NEWS_CATEGORIES in src/app/core/content/news-categories.ts. */
 const CATEGORIES = ['Events', 'Programmes', 'Announcements', 'Media'] as const;
@@ -40,6 +40,15 @@ export const newsPost = defineType({
     }),
     imageWithAlt('cover', 'Cover image'),
     richText('body', 'Story'),
+    defineField({
+      name: 'gallery',
+      title: 'More photos for this story (optional)',
+      description: 'Shown under the story. Up to 60 photos; click to enlarge on the website.',
+      type: 'array',
+      options: { layout: 'grid' },
+      of: [galleryPhoto()],
+      validation: (r) => r.max(60),
+    }),
     defineField({
       name: 'externalVideoUrl',
       title: 'YouTube link (optional)',

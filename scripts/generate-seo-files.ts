@@ -1,21 +1,20 @@
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contentSnapshotSchema } from '../src/app/core/content/content.schema';
 import { buildRobots, buildSitemap, type SitemapEntry } from '../src/shared/sitemap';
 
-const contentFile = existsSync(join(process.cwd(), 'src', 'content', 'content.json'))
-  ? join(process.cwd(), 'src', 'content', 'content.json')
-  : join(process.cwd(), 'content', 'content.seed.json');
-const content = contentSnapshotSchema.parse(JSON.parse(readFileSync(contentFile, 'utf8')));
+import type { SiteIndex } from '../src/app/core/content/content.schema';
+import { coreContentSchema, siteIndexSchema } from '../src/app/core/content/content.schema';
 
-const staticPaths = ['/', '/news', '/gallery', '/history', '/contact'];
+const readJson = (name: string): unknown =>
+  JSON.parse(readFileSync(join(process.cwd(), 'src', 'content', name), 'utf8'));
+const core = coreContentSchema.parse(readJson('content.json'));
+const index: SiteIndex = siteIndexSchema.parse(readJson('site-index.json'));
+
+const staticPaths = ['/', '/news', '/gallery', '/videos', '/history', '/contact'];
 const entries: SitemapEntry[] = [
-  ...staticPaths.map((path) => ({ path, lastmod: content.generatedAt })),
-  ...content.news.map((post) => ({
-    path: `/news/${post.slug}`,
-    lastmod: post.updatedAt,
-  })),
-  ...content.albums.map((album) => ({ path: `/gallery/${album.slug}` })),
+  ...staticPaths.map((path) => ({ path, lastmod: core.generatedAt })),
+  ...index.news.map((post) => ({ path: `/news/${post.slug}`, lastmod: post.updatedAt })),
+  ...index.albums.map((album) => ({ path: `/gallery/${album.slug}` })),
 ];
 
 const out = join(process.cwd(), 'dist', 'ocymweb', 'browser');
@@ -23,8 +22,8 @@ if (!existsSync(out)) {
   console.error(`Build output not found at ${out}. Run ng build first.`);
   process.exit(1);
 }
-writeFileSync(join(out, 'sitemap.xml'), buildSitemap(content.site.siteUrl, entries));
-writeFileSync(join(out, 'robots.txt'), buildRobots(content.site.siteUrl));
+writeFileSync(join(out, 'sitemap.xml'), buildSitemap(core.site.siteUrl, entries));
+writeFileSync(join(out, 'robots.txt'), buildRobots(core.site.siteUrl));
 console.log(`Wrote sitemap.xml (${entries.length} URLs) and robots.txt.`);
 
 // Vercel serves /404.html for unknown URLs; the prerendered not-found page lives at /404/index.html.

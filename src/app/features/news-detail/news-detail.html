@@ -16,6 +16,26 @@
       <app-picture [image]="p.cover" sizes="(min-width: 900px) 60vw, 100vw" [priority]="true" />
     </div>
     <app-rich-text [blocks]="p.body" />
+    @if (gallery().length) {
+      <section class="article__gallery" aria-labelledby="story-photos">
+        <h2 id="story-photos" class="label">Photos from this story</h2>
+        <ul class="story-grid plain-list">
+          @for (photo of gallery(); track photo.url; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="tile"
+                (click)="openPhoto(i)"
+                [attr.aria-label]="'View photo: ' + photo.alt"
+              >
+                <app-picture [image]="photo" sizes="(min-width: 900px) 25vw, 50vw" />
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+      <app-lightbox [photos]="gallery()" />
+    }
     @if (p.externalVideoUrl) {
       <p>
         <a
@@ -38,7 +58,7 @@
       </div>
     }
   </article>
-} @else {
+} @else if (notFound()) {
   <app-page-hero heading="News post not found" lead="It may have been moved or removed."
     ><a class="btn" routerLink="/news">All news</a></app-page-hero
   >

@@ -1,27 +1,41 @@
-import { inject } from '@angular/core';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { PrerenderFallback, RenderMode, type ServerRoute } from '@angular/ssr';
-import { ContentStore } from './core/content/content.store';
+import type { SiteIndex } from './core/content/content.schema';
+import {
+  albumPageParams,
+  galleryPageParams,
+  newsCategoryPageParams,
+  newsCategoryParams,
+  newsPageParams,
+  type Params,
+  videoPageParams,
+} from './core/content/list-routes';
 
-async function loadedStore(): Promise<ContentStore> {
-  const store = inject(ContentStore);
-  await store.load();
-  return store;
+/**
+ * Parameters come from the small index written by `scripts/fetch-content.ts`, not from the app's
+ * content store, so prerendering never has to load every post into memory.
+ */
+async function readIndex(): Promise<SiteIndex> {
+  const file = join(process.cwd(), 'src', 'content', 'site-index.json');
+  return JSON.parse(await readFile(file, 'utf8')) as SiteIndex;
 }
 
+const prerender = (path: string, params: (index: SiteIndex) => Params[]): ServerRoute => ({
+  path,
+  renderMode: RenderMode.Prerender,
+  fallback: PrerenderFallback.None,
+  getPrerenderParams: async () => params(await readIndex()),
+});
+
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: 'news/:slug',
-    renderMode: RenderMode.Prerender,
-    fallback: PrerenderFallback.None,
-    getPrerenderParams: async () =>
-      (await loadedStore()).news().map((post) => ({ slug: post.slug })),
-  },
-  {
-    path: 'gallery/:slug',
-    renderMode: RenderMode.Prerender,
-    fallback: PrerenderFallback.None,
-    getPrerenderParams: async () =>
-      (await loadedStore()).albums().map((album) => ({ slug: album.slug })),
-  },
+  prerender('news/page/:page', newsPageParams),
+  prerender('news/category/:category', newsCategoryParams),
+  prerender('news/category/:category/page/:page', newsCategoryPageParams),
+  prerender('news/:slug', (index) => index.news.map(({ slug }) => ({ slug }))),
+  prerender('gallery/page/:page', galleryPageParams),
+  prerender('gallery/:slug', (index) => index.albums.map(({ slug }) => ({ slug }))),
+  prerender('gallery/:slug/page/:page', albumPageParams),
+  prerender('videos/page/:page', videoPageParams),
   { path: '**', renderMode: RenderMode.Prerender },
 ];

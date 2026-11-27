@@ -1,0 +1,38 @@
+<app-page-hero
+  eyebrow="Videos"
+  heading="Videos"
+  lead="Services, programmes and events from St Stephen’s."
+>
+  <a class="btn btn--ghost" [href]="site().youtubeUrl" target="_blank" rel="noopener noreferrer">
+    <app-icon name="youtube" /> Open our YouTube channel
+  </a>
+</app-page-hero>
+<section class="container section" [attr.aria-busy]="loading()">
+  @if (missing()) {
+    <p class="empty">
+      That page does not exist. <a routerLink="/videos">See the latest videos</a>.
+    </p>
+  } @else if (videos().length) {
+    <ul class="grid-3 plain-list video-grid">
+      @for (item of videos(); track item.id) {
+        <li class="video-card">
+          <app-youtube-player [video]="item" />
+          <span class="label"
+            ><time [attr.datetime]="item.publishedAt">{{
+              item.publishedAt | date: 'd MMM y' : '+0530'
+            }}</time></span
+          >
+          <h2 class="video-card__title">{{ item.title }}</h2>
+        </li>
+      }
+    </ul>
+    @if (pageData(); as data) {
+      <app-pager [page]="data.page" [pageCount]="data.pageCount" [basePath]="['/videos']" />
+    }
+  } @else if (!loading()) {
+    <p class="empty">
+      No videos have been added yet. Watch us on
+      <a [href]="site().youtubeUrl" target="_blank" rel="noopener noreferrer">YouTube</a>.
+    </p>
+  }
+</section>

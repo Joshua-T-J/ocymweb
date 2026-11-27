@@ -3,14 +3,16 @@
   "version": "0.1.0",
   "scripts": {
     "ng": "ng",
+    "prestart": "npm run content",
     "start": "ng serve",
     "content": "tsx scripts/fetch-content.ts",
     "check:security": "tsx scripts/check-security.ts",
     "generate:seo": "tsx scripts/generate-seo-files.ts",
     "format": "prettier --write .",
     "build": "npm run content && npm run typecheck && npm run check:security && ng build && npm run generate:seo && npm run check:security",
+    "prewatch": "npm run content",
     "watch": "ng build --watch --configuration development",
-    "test": "npm run typecheck && npm run check:security && ng test --no-watch",
+    "test": "npm run content && npm run typecheck && npm run check:security && ng test --no-watch",
     "typecheck": "tsc -p tsconfig.node.json"
   },
   "private": true,

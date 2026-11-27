@@ -3,6 +3,8 @@ import { defineArrayMember, defineField } from 'sanity';
 /** Same rules as the zod contract the website validates at build time (src/app/core/content). */
 const HTTPS = /^https:\/\//;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** These words are part of the website's own page addresses (/news/page/2), so they cannot be slugs. */
+const RESERVED_SLUGS: ReadonlySet<string> = new Set(['page', 'category']);
 
 export const httpsUrl = (name: string, title: string) =>
   defineField({
@@ -31,6 +33,23 @@ export const imageWithAlt = (name: string, title: string, required = true) =>
     validation: required ? (rule) => rule.required() : undefined,
   });
 
+/** A photo in a list: needs a description for blind visitors, may have a caption. */
+export const galleryPhoto = () =>
+  defineArrayMember({
+    type: 'image',
+    options: { hotspot: true },
+    fields: [
+      defineField({
+        name: 'alt',
+        title: 'Describe the photo',
+        description: 'One short sentence, e.g. "Youth members planting saplings".',
+        type: 'string',
+        validation: (rule) => rule.required().max(160),
+      }),
+      defineField({ name: 'caption', title: 'Caption (optional)', type: 'string' }),
+    ],
+  });
+
 export const orderField = defineField({
   name: 'order',
   title: 'Order',
@@ -46,13 +65,13 @@ export const slugField = defineField({
   type: 'slug',
   options: { source: 'title', maxLength: 80 },
   validation: (rule) =>
-    rule
-      .required()
-      .custom((value) =>
-        value?.current && SLUG.test(value.current)
-          ? true
-          : 'Use lowercase letters, numbers and dashes.',
-      ),
+    rule.required().custom((value) => {
+      const current = value?.current;
+      if (!current || !SLUG.test(current)) {
+        return 'Use lowercase letters, numbers and dashes only.';
+      }
+      return RESERVED_SLUGS.has(current) ? `"${current}" is reserved. Pick another word.` : true;
+    }),
 });
 
 /** Restricted rich text: only what the website can render. Links must be https, mailto or tel. */

@@ -1,4 +1,4 @@
-import type { Album, ContentImage, NewsPost, SiteSettings } from '../content/content.schema';
+import type { ContentImage, NewsPost, SiteSettings } from '../content/content.schema';
 
 export type JsonLd = Record<string, unknown>;
 
@@ -51,13 +51,17 @@ export function newsArticleJsonLd(post: NewsPost, site: SiteSettings): JsonLd {
   };
 }
 
-export function imageGalleryJsonLd(album: Album, site: SiteSettings): JsonLd {
+export function imageGalleryJsonLd(
+  album: { readonly slug: string; readonly title: string },
+  photos: readonly ContentImage[],
+  site: SiteSettings,
+): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
     name: `${album.title} photos`,
     url: absoluteUrl(site.siteUrl, `/gallery/${album.slug}`),
-    image: album.photos.slice(0, 12).map((photo: ContentImage) => photo.url),
+    image: photos.slice(0, 12).map((photo: ContentImage) => photo.url),
   };
 }
 

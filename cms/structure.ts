@@ -18,6 +18,7 @@ export const structure: StructureResolver = (S) =>
       ),
       S.divider(),
       S.documentTypeListItem('newsPost').title('News'),
+      S.documentTypeListItem('video').title('YouTube videos'),
       S.documentTypeListItem('album').title('Gallery albums'),
       S.documentTypeListItem('churchPhoto').title('Church photos (carousel)'),
       S.documentTypeListItem('leader').title('Spiritual leaders'),

@@ -1,14 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import seed from '../../../../content/content.seed.json';
-import type { ContentSnapshot } from './content.schema';
+import { contentSnapshotSchema, type CoreContent } from './content.schema';
 import { ContentSource } from './content-source';
 import { ContentStore } from './content.store';
+import { splitSnapshot } from '../../../shared/content-split';
+
+const { core } = splitSnapshot(contentSnapshotSchema.parse(seed));
 
 class FakeSource extends ContentSource {
   calls = 0;
-  override async load(): Promise<ContentSnapshot> {
+  override async load(): Promise<CoreContent> {
     this.calls++;
-    return seed as unknown as ContentSnapshot;
+    return core;
   }
 }
 
@@ -32,11 +35,11 @@ describe('ContentStore', () => {
     expect(() => store.site()).toThrow(/not been loaded/);
   });
 
-  it('exposes sorted news and a total photo count', async () => {
+  it('exposes album summaries and totals without shipping every photo', async () => {
     await store.load();
-    const dates = store.news().map((post) => Date.parse(post.publishedAt));
-    expect(dates).toEqual([...dates].sort((a, b) => b - a));
-    expect(store.totalPhotos()).toBe(62);
-    expect(store.findNews('does-not-exist')).toBeUndefined();
+    expect(store.totals().photos).toBe(62);
+    expect(store.albums().reduce((sum, album) => sum + album.photoCount, 0)).toBe(62);
+    expect(store.findAlbum('does-not-exist')).toBeUndefined();
+    expect(store.latestNews().length).toBeLessThanOrEqual(6);
   });
 });

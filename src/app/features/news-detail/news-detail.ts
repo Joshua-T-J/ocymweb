@@ -1,10 +1,14 @@
+import { httpResource } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { dataUrl, postPath } from '../../core/content/data-paths';
+import type { NewsPost } from '../../core/content/content.schema';
 import { ContentStore } from '../../core/content/content.store';
 import { breadcrumbJsonLd, newsArticleJsonLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
 import { Icon } from '../../shared/icon/icon';
+import { Lightbox } from '../../shared/lightbox/lightbox';
 import { NewsCard } from '../../shared/news-card/news-card';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { Picture } from '../../shared/picture/picture';
@@ -12,17 +16,30 @@ import { RichText } from '../../shared/rich-text/rich-text';
 
 @Component({
   selector: 'app-news-detail',
-  imports: [DatePipe, RouterLink, Icon, NewsCard, PageHero, Picture, RichText],
+  imports: [DatePipe, RouterLink, Icon, Lightbox, NewsCard, PageHero, Picture, RichText],
   templateUrl: './news-detail.html',
 })
 export class NewsDetail {
   private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoService);
+  private readonly lightbox = viewChild(Lightbox);
+
   readonly slug = input<string>();
-  protected readonly post = computed(() => this.store.findNews(this.slug()));
+  private readonly resource = httpResource<NewsPost>(() => {
+    const slug = this.slug();
+    return slug ? dataUrl(postPath(slug)) : undefined;
+  });
+
+  protected readonly post = computed(() =>
+    this.resource.hasValue() ? this.resource.value() : undefined,
+  );
+  protected readonly notFound = computed(
+    () => this.resource.error() !== undefined && !this.resource.isLoading(),
+  );
+  protected readonly gallery = computed(() => this.post()?.gallery ?? []);
   protected readonly related = computed(() => {
-    const current = this.post();
-    return current ? this.store.relatedTo(current.slug) : [];
+    const current = this.slug();
+    return current ? this.store.relatedTo(current) : [];
   });
 
   constructor() {
@@ -30,12 +47,14 @@ export class NewsDetail {
       const post = this.post();
       const site = this.store.site();
       if (!post) {
-        this.seo.update({
-          title: 'News post not found',
-          description: site.tagline,
-          path: '/news',
-          noindex: true,
-        });
+        if (this.notFound()) {
+          this.seo.update({
+            title: 'News post not found',
+            description: site.tagline,
+            path: '/news',
+            noindex: true,
+          });
+        }
         return;
       }
       const path = `/news/${post.slug}`;
@@ -58,5 +77,9 @@ export class NewsDetail {
         ],
       });
     });
+  }
+
+  protected openPhoto(index: number): void {
+    this.lightbox()?.open(index);
   }
 }

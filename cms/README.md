@@ -12,8 +12,7 @@ never reaches visitors.
 3. Copy `.env.example` to `.env.local` and set `SANITY_STUDIO_PROJECT_ID`.
 4. `npm run dev` opens the Studio at http://localhost:3333. `npm run deploy` hosts it at
    `https://<studioHost>.sanity.studio` (the name is set in `sanity.cli.ts`).
-5. Invite the 2-3 editors under _Manage -> Members_ with the **Editor** role. Check the current free-plan
-   limits on sanity.io/pricing before relying on them.
+5. Invite the 2-3 editors under _Manage -> Members_. See `docs/DEPLOYMENT.md` for the full plan, current limits and roles.
 
 ## Connect the website
 
@@ -37,4 +36,4 @@ never reaches visitors.
 | Leaders              | Pick where each appears; a silhouette shows until a photo is uploaded  |
 
 Singletons (Site settings, Home page text, History page) are edited in place and cannot be deleted.
-The latest YouTube video is not edited here; the build reads it from the channel feed.
+Videos are edited under **YouTube videos** (paste a YouTube link). If none exist, the build falls back to the channel feed.

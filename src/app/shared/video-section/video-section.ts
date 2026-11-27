@@ -1,13 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { ContentStore } from '../../core/content/content.store';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../icon/icon';
 import { YoutubePlayer } from '../youtube-player/youtube-player';
 
 /** Latest YouTube videos (click-to-play), with a channel call-to-action when none are available. */
 @Component({
   selector: 'app-video-section',
-  imports: [DatePipe, Icon, YoutubePlayer],
+  imports: [DatePipe, RouterLink, Icon, YoutubePlayer],
   host: {
     class: 'container section--tight video-section',
     '[attr.aria-labelledby]': 'headingId()',

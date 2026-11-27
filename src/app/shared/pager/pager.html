@@ -1,0 +1,42 @@
+@if (pageCount() > 1) {
+  <nav class="pager" aria-label="Pagination">
+    @if (previous(); as prev) {
+      <a class="pager__step" rel="prev" [routerLink]="prev">
+        <app-icon name="chevron-left" /> Previous
+      </a>
+    } @else {
+      <span class="pager__step is-disabled" aria-hidden="true">
+        <app-icon name="chevron-left" /> Previous
+      </span>
+    }
+
+    <ul class="pager__pages">
+      @for (item of items(); track $index) {
+        @if (item === 'gap') {
+          <li class="pager__gap" aria-hidden="true">…</li>
+        } @else {
+          <li>
+            <a
+              class="pager__page"
+              [routerLink]="commands(item)"
+              [attr.aria-current]="item === page() ? 'page' : null"
+              [attr.aria-label]="'Page ' + item"
+              >{{ item }}</a
+            >
+          </li>
+        }
+      }
+    </ul>
+
+    @if (next(); as following) {
+      <a class="pager__step" rel="next" [routerLink]="following">
+        Next <app-icon name="chevron-right" />
+      </a>
+    } @else {
+      <span class="pager__step is-disabled" aria-hidden="true">
+        Next <app-icon name="chevron-right" />
+      </span>
+    }
+  </nav>
+  <p class="pager__status" aria-live="polite">Page {{ page() }} of {{ pageCount() }}</p>
+}

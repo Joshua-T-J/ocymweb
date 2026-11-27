@@ -1,6 +1,7 @@
 import type {
   Album,
   ChurchPhoto,
+  ContentImage,
   Leader,
   LeaderGroup,
   NewsCategory,
@@ -30,24 +31,16 @@ export function groupLeaders(leaders: readonly Leader[]): Record<LeaderGroup, Le
   return groups;
 }
 
-export function filterNews(posts: readonly NewsPost[], category: NewsCategory | null): NewsPost[] {
-  return category ? posts.filter((post) => post.category === category) : [...posts];
-}
-
-export function relatedNews(posts: readonly NewsPost[], slug: string, count: number): NewsPost[] {
+export function relatedNews<T extends { slug: string }>(
+  posts: readonly T[],
+  slug: string,
+  count: number,
+): T[] {
   return posts.filter((post) => post.slug !== slug).slice(0, count);
 }
 
 export function pickParallaxPhoto(photos: readonly ChurchPhoto[]): ChurchPhoto | undefined {
   return photos.find((photo) => photo.useInParallax) ?? photos[0];
-}
-
-export function albumCover(album: Album): Album['photos'][number] {
-  const [first] = album.photos;
-  if (!first) {
-    throw new Error(`Album "${album.slug}" has no photos`);
-  }
-  return first;
 }
 
 export function parseNewsCategory(
@@ -60,8 +53,8 @@ export function parseNewsCategory(
 }
 
 /** Round-robin across albums so the home page shows variety, not eight shots of one event. */
-export function highlightPhotos(albums: readonly Album[], count: number): Album['photos'] {
-  const picked: Album['photos'] = [];
+export function highlightPhotos(albums: readonly Album[], count: number): ContentImage[] {
+  const picked: ContentImage[] = [];
   for (let round = 0; picked.length < count; round++) {
     const before = picked.length;
     for (const album of albums) {

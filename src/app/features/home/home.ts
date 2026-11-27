@@ -46,7 +46,7 @@ export class Home {
     const accent = words.length > 1 ? (words.pop() ?? '') : '';
     return { lead: words.join(' '), accent };
   });
-  protected readonly latest = computed(() => this.store.news().slice(0, 3));
+  protected readonly latest = computed(() => this.store.latestNews().slice(0, 3));
   protected readonly smallLeaders = computed(() => [
     ...this.leaders().officer,
     ...this.leaders().clergy,

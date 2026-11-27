@@ -6,6 +6,7 @@ import { leader } from './leader';
 import { newsPost } from './newsPost';
 import { pillar } from './pillar';
 import { siteSettings } from './siteSettings';
+import { video } from './video';
 
 export const schemaTypes = [
   siteSettings,
@@ -16,4 +17,5 @@ export const schemaTypes = [
   album,
   newsPost,
   churchPhoto,
+  video,
 ];

@@ -77,6 +77,17 @@ img {
   outline-offset: 3px;
 }
 
+/* Sticky footer: short pages (404, empty states) still end at the bottom of the viewport. */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
 main:focus {
   outline: none;
 }

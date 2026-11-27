@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
-import { orderField, slugField } from './fields';
+import { defineField, defineType } from 'sanity';
+import { galleryPhoto, orderField, slugField } from './fields';
 
 export const album = defineType({
   name: 'album',
@@ -13,25 +13,19 @@ export const album = defineType({
     defineField({
       name: 'photos',
       title: 'Photos',
-      description: 'Drag to reorder. Each photo needs alt text.',
+      description:
+        'Drag to add many photos at once. Keep an album under 200 photos: make a new album per event (the site allows 1000, but small albums are easier to browse).',
       type: 'array',
       options: { layout: 'grid' },
-      of: [
-        defineArrayMember({
-          type: 'image',
-          options: { hotspot: true },
-          fields: [
-            defineField({
-              name: 'alt',
-              title: 'Alt text',
-              type: 'string',
-              validation: (r) => r.required().max(160),
-            }),
-            defineField({ name: 'caption', title: 'Caption', type: 'string' }),
-          ],
-        }),
+      of: [galleryPhoto()],
+      validation: (r) => [
+        r.required().min(1).max(1000),
+        r
+          .custom((photos) =>
+            (photos?.length ?? 0) > 200 ? 'Over 200 photos: consider splitting this album.' : true,
+          )
+          .warning(),
       ],
-      validation: (r) => r.required().min(1),
     }),
   ],
   orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],

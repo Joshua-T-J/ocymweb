@@ -1,16 +1,15 @@
 import { Service } from '@angular/core';
-import type { ContentSnapshot } from './content.schema';
+import type { CoreContent } from './content.schema';
 import { ContentSource } from './content-source';
 
 /**
- * Reads the JSON produced at build time by `scripts/fetch-content.ts`.
- * The tsconfig `@content` path falls back to the offline seed when no build output exists.
+ * Reads the small core JSON produced at build time by `scripts/fetch-content.ts`.
  * The dynamic import keeps the data in its own lazy chunk, out of the main bundle.
  */
 @Service({ autoProvided: false })
 export class StaticContentSource extends ContentSource {
-  override async load(): Promise<ContentSnapshot> {
+  override async load(): Promise<CoreContent> {
     const module = await import('@content');
-    return module.default as unknown as ContentSnapshot;
+    return module.default as unknown as CoreContent;
   }
 }

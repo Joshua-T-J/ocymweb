@@ -3,9 +3,7 @@
     <span class="label">{{ site().youtubeLabel }}</span>
     <h2 [id]="headingId()">{{ heading() }}</h2>
   </div>
-  <a class="btn btn--ghost" [href]="site().youtubeUrl" target="_blank" rel="noopener noreferrer">
-    <app-icon name="youtube" /> All videos
-  </a>
+  <a class="btn btn--ghost" routerLink="/videos"> All videos <app-icon name="arrow-right" /> </a>
 </div>
 
 @if (featured(); as video) {

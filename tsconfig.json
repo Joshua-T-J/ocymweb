@@ -16,7 +16,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@content": ["./src/content/content.json", "./content/content.seed.json"]
+      "@content": ["./src/content/content.json"]
     }
   },
   "angularCompilerOptions": {

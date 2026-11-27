@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Generated at build time by `npm run content` (scripts/fetch-content.ts); never commit
+/src/content/
+/public/data/
+
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+
