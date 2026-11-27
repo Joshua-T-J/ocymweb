@@ -1,0 +1,38 @@
+export interface MailMessage {
+  readonly replyTo: string;
+  readonly subject: string;
+  readonly text: string;
+}
+
+export abstract class Mailer {
+  abstract send(message: MailMessage): Promise<boolean>;
+}
+
+/** Resend over HTTPS. The recipient address only ever exists in server environment variables. */
+export class ResendMailer extends Mailer {
+  constructor(
+    private readonly apiKey: string,
+    private readonly from: string,
+    private readonly to: string,
+  ) {
+    super();
+  }
+
+  override async send(message: MailMessage): Promise<boolean> {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${this.apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: this.from,
+        to: [this.to],
+        reply_to: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+      }),
+    });
+    return response.ok;
+  }
+}

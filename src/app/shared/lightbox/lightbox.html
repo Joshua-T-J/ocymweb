@@ -1,0 +1,33 @@
+<dialog
+  #dialog
+  class="lightbox__dialog"
+  aria-label="Photo viewer"
+  (click)="onBackdrop($event)"
+  (keydown.arrowright)="step(1)"
+  (keydown.arrowleft)="step(-1)"
+>
+  @if (current(); as photo) {
+    <figure>
+      <img
+        [src]="src()"
+        [attr.width]="photo.width"
+        [attr.height]="photo.height"
+        [alt]="photo.alt"
+      />
+      <figcaption>
+        {{ photo.caption ?? photo.alt }} — {{ index() + 1 }} / {{ photos().length }}
+      </figcaption>
+    </figure>
+  }
+  <div class="lightbox__controls">
+    <button type="button" class="icon-btn" (click)="step(-1)" aria-label="Previous photo">
+      <app-icon name="chevron-left" />
+    </button>
+    <button type="button" class="icon-btn" (click)="close()" aria-label="Close">
+      <app-icon name="close" />
+    </button>
+    <button type="button" class="icon-btn" (click)="step(1)" aria-label="Next photo">
+      <app-icon name="chevron-right" />
+    </button>
+  </div>
+</dialog>

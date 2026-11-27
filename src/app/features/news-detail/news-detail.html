@@ -1,0 +1,45 @@
+@if (post(); as p) {
+  <section class="top">
+    <div class="container top__inner">
+      <a class="btn btn--ghost" routerLink="/news"><app-icon name="chevron-left" /> All news</a>
+    </div>
+  </section>
+  <article class="container article section--tight">
+    <span class="label"
+      >{{ p.category }} ·
+      <time [attr.datetime]="p.publishedAt">{{
+        p.publishedAt | date: 'd MMMM y' : '+0530'
+      }}</time></span
+    >
+    <h1>{{ p.title }}</h1>
+    <div class="tile">
+      <app-picture [image]="p.cover" sizes="(min-width: 900px) 60vw, 100vw" [priority]="true" />
+    </div>
+    <app-rich-text [blocks]="p.body" />
+    @if (p.externalVideoUrl) {
+      <p>
+        <a
+          class="btn btn--ghost"
+          [href]="p.externalVideoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><app-icon name="youtube" /> Watch the video</a
+        >
+      </p>
+    }
+    @if (related().length) {
+      <div class="article__more">
+        <span class="label">More news</span>
+        <div class="grid-3">
+          @for (r of related(); track r.id) {
+            <app-news-card [post]="r" />
+          }
+        </div>
+      </div>
+    }
+  </article>
+} @else {
+  <app-page-hero heading="News post not found" lead="It may have been moved or removed."
+    ><a class="btn" routerLink="/news">All news</a></app-page-hero
+  >
+}

@@ -1,0 +1,31 @@
+@for (block of blocks(); track $index) {
+  @switch (block.type) {
+    @case ('paragraph') {
+      <p [attr.lang]="block.lang ?? null">
+        <app-rich-inline [nodes]="block.children" />
+      </p>
+    }
+    @case ('heading') {
+      @if (block.level === 2) {
+        <h2><app-rich-inline [nodes]="block.children" /></h2>
+      } @else {
+        <h3><app-rich-inline [nodes]="block.children" /></h3>
+      }
+    }
+    @case ('list') {
+      @if (block.ordered) {
+        <ol>
+          @for (item of block.items; track $index) {
+            <li><app-rich-inline [nodes]="item" /></li>
+          }
+        </ol>
+      } @else {
+        <ul>
+          @for (item of block.items; track $index) {
+            <li><app-rich-inline [nodes]="item" /></li>
+          }
+        </ul>
+      }
+    }
+  }
+}

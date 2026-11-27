@@ -1,0 +1,41 @@
+<app-page-hero
+  eyebrow="Gallery"
+  heading="Photo gallery"
+  [lead]="totalPhotos() + ' photos from services, festivals and youth events.'"
+/>
+<section class="container section gallery-layout">
+  <nav class="gallery-tabs" aria-label="Albums">
+    <a class="gallery-tab" routerLink="/gallery" [attr.aria-current]="album() ? null : 'page'"
+      >All photos ({{ totalPhotos() }})</a
+    >
+    @for (a of albums(); track a.id) {
+      <a
+        class="gallery-tab"
+        [routerLink]="['/gallery', a.slug]"
+        [attr.aria-current]="a.slug === slug() ? 'page' : null"
+        >{{ a.title }} ({{ a.photos.length }})</a
+      >
+    }
+  </nav>
+  <div>
+    <div class="gallery-head">
+      <h2>{{ heading() }}</h2>
+      <span>{{ count() }} photos</span>
+    </div>
+    <ul class="gallery-grid plain-list">
+      @for (photo of photos(); track photo.url; let i = $index) {
+        <li>
+          <button
+            type="button"
+            class="tile"
+            (click)="openPhoto(i)"
+            [attr.aria-label]="'View photo: ' + photo.alt"
+          >
+            <app-picture [image]="photo" sizes="(min-width: 900px) 25vw, 50vw" [priority]="i < 2" />
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+<app-lightbox [photos]="photos()" />

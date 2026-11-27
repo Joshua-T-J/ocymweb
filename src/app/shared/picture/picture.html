@@ -1,0 +1,9 @@
+<img
+  [ngSrc]="image().url"
+  [width]="image().width"
+  [height]="image().height"
+  [alt]="image().alt"
+  [sizes]="sizes()"
+  [priority]="priority()"
+  [disableOptimizedSrcset]="!optimisable()"
+/>

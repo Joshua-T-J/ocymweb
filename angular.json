@@ -21,6 +21,8 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -30,6 +32,8 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/sora/index.css",
+              "node_modules/@fontsource-variable/noto-sans-malayalam/index.css",
               "src/styles.scss"
             ]
           },
@@ -39,7 +43,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "700kB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -47,7 +51,15 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              }
             },
             "development": {
               "optimization": false,
@@ -70,7 +82,8 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": { "include": ["src/**/*.spec.ts", "api/**/*.spec.ts"] }
         }
       }
     }

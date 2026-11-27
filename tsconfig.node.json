@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "api/**/*.ts",
+    "cms/**/*.ts",
+    "src/shared/**/*.ts",
+    "src/app/core/content/content.schema.ts"
+  ],
+  "exclude": [
+    "**/*.spec.ts"
+  ]
+}

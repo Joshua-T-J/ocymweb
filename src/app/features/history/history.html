@@ -1,0 +1,13 @@
+<app-page-hero eyebrow="History" heading="Our history" [lead]="history().intro" />
+<section class="container section--tight container--narrow">
+  <div class="card history-card">
+    <app-rich-text [blocks]="history().parishHistory" />
+    <div class="history-text">
+      <app-rich-text [blocks]="history().ocymHistory" />
+    </div>
+    <div class="history-actions">
+      <a class="btn" routerLink="/gallery">Photo gallery <app-icon name="arrow-right" /></a>
+      <a class="btn btn--ghost" routerLink="/contact">Contact us</a>
+    </div>
+  </div>
+</section>

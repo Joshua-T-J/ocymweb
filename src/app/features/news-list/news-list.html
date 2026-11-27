@@ -1,0 +1,78 @@
+<app-page-hero
+  eyebrow="News"
+  heading="News and announcements"
+  lead="Events, programmes and updates from the unit."
+/>
+<app-video-section />
+
+<section class="container section">
+  <div class="chips" role="group" aria-label="Filter by category">
+    <button
+      type="button"
+      class="chip"
+      [attr.aria-pressed]="category() === null"
+      (click)="category.set(null)"
+    >
+      All
+    </button>
+    @for (name of categories; track name) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="category() === name"
+        (click)="category.set(name)"
+      >
+        {{ name }}
+      </button>
+    }
+  </div>
+
+  @if (featured(); as post) {
+    <article class="news-feature">
+      <a
+        class="tile"
+        [routerLink]="['/news', post.slug]"
+        [attr.aria-label]="post.title"
+        tabindex="-1"
+      >
+        <app-picture
+          [image]="post.cover"
+          sizes="(min-width: 900px) 50vw, 100vw"
+          [priority]="true"
+        />
+      </a>
+      <div>
+        <span class="label"
+          >{{ post.category }} ·
+          <time [attr.datetime]="post.publishedAt">{{
+            post.publishedAt | date: 'd MMM y' : '+0530'
+          }}</time></span
+        >
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.excerpt }}</p>
+        <a class="btn" [routerLink]="['/news', post.slug]"
+          >Read more <app-icon name="arrow-right"
+        /></a>
+      </div>
+    </article>
+    <div class="news-list">
+      @for (item of rest(); track item.id) {
+        <a class="news-row" [routerLink]="['/news', item.slug]">
+          <span class="tile"><app-picture [image]="item.cover" sizes="20vw" /></span>
+          <div>
+            <span class="label"
+              >{{ item.category }} ·
+              <time [attr.datetime]="item.publishedAt">{{
+                item.publishedAt | date: 'd MMM y' : '+0530'
+              }}</time></span
+            >
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.excerpt }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  } @else {
+    <p>No posts in this category yet.</p>
+  }
+</section>

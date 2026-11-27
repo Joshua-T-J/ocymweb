@@ -1,0 +1,7 @@
+@if (!playing()) {
+  <button type="button" class="yt__facade" (click)="play()">
+    <app-picture [image]="thumbnail()" sizes="(min-width: 900px) 50vw, 100vw" />
+    <span class="youtube__play"><app-icon name="play" /></span>
+    <span class="visually-hidden">Play video: {{ video().title }}</span>
+  </button>
+}

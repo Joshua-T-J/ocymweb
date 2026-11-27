@@ -1,0 +1,53 @@
+<div class="section-head">
+  <div><ng-content /></div>
+  @if (slides().length > 1) {
+    <div class="carousel__nav">
+      <button type="button" class="icon-btn" (click)="step(-1)" aria-label="Previous slide">
+        <app-icon name="chevron-left" />
+      </button>
+      <button type="button" class="icon-btn" (click)="step(1)" aria-label="Next slide">
+        <app-icon name="chevron-right" />
+      </button>
+    </div>
+  }
+</div>
+
+@for (slide of slides(); track slide.id; let i = $index) {
+  <figure
+    class="carousel__slide"
+    [class.is-active]="i === index()"
+    role="group"
+    aria-roledescription="slide"
+    [attr.aria-label]="i + 1 + ' of ' + slides().length"
+    [attr.aria-hidden]="i === index() ? null : 'true'"
+  >
+    <div class="carousel__frame">
+      <app-picture [image]="slide.image" sizes="100vw" />
+    </div>
+  </figure>
+}
+
+@if (current(); as slide) {
+  <div class="carousel__foot" aria-live="polite">
+    <div>
+      <h3>{{ slide.caption }}</h3>
+      @if (slide.subCaption) {
+        <p>{{ slide.subCaption }}</p>
+      }
+    </div>
+    @if (slides().length > 1) {
+      <div class="carousel__dots">
+        @for (item of slides(); track item.id; let i = $index) {
+          <button
+            type="button"
+            class="dot"
+            [class.is-active]="i === index()"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            [attr.aria-label]="'Show slide ' + (i + 1)"
+            (click)="index.set(i)"
+          ></button>
+        }
+      </div>
+    }
+  </div>
+}

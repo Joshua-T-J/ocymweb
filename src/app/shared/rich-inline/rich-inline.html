@@ -1,0 +1,12 @@
+@for (node of nodes(); track $index) {
+  @if (node.type === 'link') {
+    <a
+      [href]="node.href"
+      [attr.target]="external(node.href) ? '_blank' : null"
+      [attr.rel]="external(node.href) ? 'noopener noreferrer' : null"
+      >{{ node.text }}</a
+    >
+  } @else {
+    <span [class.is-bold]="node.bold" [class.is-italic]="node.italic">{{ node.text }}</span>
+  }
+}

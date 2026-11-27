@@ -1,0 +1,31 @@
+:root {
+  --gold: #e6bd1b;
+  --maroon: #4d101a;
+  --page: #fffdf6;
+  --ink: #4d101a;
+  --muted: #6b4a50;
+  --line: #f1e4be;
+  --card: #ffffff;
+  --btn: #7b2d3b;
+  --btn-hover: #8e3e4d;
+  --butter: #f7de7c;
+  --soft: #fff1bf;
+  --blush: #f8ebcf;
+  --danger: #9b1c1c;
+  --focus: #7b2d3b;
+
+  --font: 'Sora Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ml: 'Noto Sans Malayalam Variable', 'Sora Variable', sans-serif;
+
+  --container: 1160px;
+  --gutter: 32px;
+  --section-gap: 72px;
+  --shadow-card: 0 12px 32px rgb(123 45 59 / 12%);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+    --section-gap: 56px;
+  }
+}

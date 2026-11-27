@@ -1,0 +1,10 @@
+<div class="container top__inner">
+  @if (eyebrow()) {
+    <span class="label">{{ eyebrow() }}</span>
+  }
+  <h1>{{ heading() }}</h1>
+  @if (lead()) {
+    <p>{{ lead() }}</p>
+  }
+  <div class="top__actions"><ng-content /></div>
+</div>

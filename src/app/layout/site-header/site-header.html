@@ -1,0 +1,39 @@
+<div class="container site-header__bar">
+  <a class="brand" routerLink="/" (click)="close()" aria-label="OCYM Pandithitta, home">
+    <img
+      [src]="site().logo.url"
+      [attr.width]="site().logo.width"
+      [attr.height]="site().logo.height"
+      alt=""
+    />
+    OCYM Pandithitta
+  </a>
+
+  <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" aria-label="Main">
+    @for (link of links; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: link.exact }"
+        (click)="close()"
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
+
+  <a class="btn btn--ghost" [href]="site().facebookUrl" target="_blank" rel="noopener noreferrer">
+    <app-icon name="facebook" /> Follow us
+  </a>
+
+  <button
+    type="button"
+    class="btn btn--ghost nav-toggle"
+    (click)="toggle()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="site-nav"
+    aria-label="Menu"
+  >
+    <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+  </button>
+</div>

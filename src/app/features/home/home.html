@@ -1,0 +1,215 @@
+<section class="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="label">{{ site().churchName }}</span>
+      <h1>{{ home().heroHeading }}</h1>
+      <p>{{ home().heroText }}</p>
+      <div class="top__actions">
+        <a class="btn" routerLink="/news">Latest news <app-icon name="arrow-right" /></a>
+        <a class="btn btn--ghost" routerLink="/gallery">Photo gallery</a>
+      </div>
+      <ul class="hero-social" aria-label="Follow us">
+        <li>
+          <a
+            class="social-btn"
+            [href]="site().facebookUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            ><app-icon name="facebook"
+          /></a>
+        </li>
+        <li>
+          <a
+            class="social-btn"
+            [href]="site().youtubeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            ><app-icon name="youtube"
+          /></a>
+        </li>
+      </ul>
+    </div>
+    <div class="emblem" aria-hidden="true">
+      <span class="emblem__blob emblem__blob--back"></span>
+      <span class="emblem__blob emblem__blob--mid"></span>
+      <div class="emblem__card">
+        <img
+          [src]="site().logo.url"
+          [attr.width]="site().logo.width"
+          [attr.height]="site().logo.height"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="pillars-h">
+  <div class="section-head">
+    <div>
+      <span class="label">Welcome</span>
+      <h2 id="pillars-h">Worship, study and service</h2>
+    </div>
+  </div>
+  <ul class="grid-3 plain-list">
+    @for (pillar of pillars(); track pillar.id) {
+      <li class="card pillar">
+        <app-picture [image]="pillar.icon" sizes="30vw" />
+        <h3>{{ pillar.title }}</h3>
+        <p>{{ pillar.verse }}</p>
+        <span class="label">{{ pillar.reference }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+@if (parallax(); as photo) {
+  <section class="parallax" aria-label="Our church">
+    <img
+      class="parallax__img"
+      [src]="photo.image.url"
+      alt=""
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="parallax__overlay">
+      <div class="container">
+        <span class="label">{{ site().churchName }}</span>
+        <p>{{ photo.caption }}</p>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="container section split" aria-labelledby="about-h">
+  <div>
+    <span class="label">About us</span>
+    <h2 id="about-h">{{ home().aboutHeading }}</h2>
+  </div>
+  <div class="card about-card">
+    <app-rich-text [blocks]="home().aboutBody" />
+    <a class="btn btn--ghost" routerLink="/history"
+      >Read our history <app-icon name="arrow-right"
+    /></a>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="guide-h">
+  <span class="label">Spiritual guidance</span>
+  <h2 id="guide-h">Our spiritual leaders</h2>
+  <p class="guidance__intro">{{ home().guidanceIntro }}</p>
+  @for (leader of leaders().patron; track leader.id) {
+    <article class="leader-lead">
+      <app-avatar size="lg" [photo]="leader.photo" />
+      <div>
+        @if (leader.tagline) {
+          <span class="label">{{ leader.tagline }}</span>
+        }
+        <h3>{{ leader.name }}</h3>
+        <p>{{ leader.role }}</p>
+      </div>
+    </article>
+  }
+  <ul class="leader-grid plain-list">
+    @for (leader of leaders().metropolitan; track leader.id) {
+      <li class="leader-item">
+        <app-avatar [photo]="leader.photo" />
+        <div>
+          @if (leader.tagline) {
+            <span class="label">{{ leader.tagline }}</span>
+          }
+          <h3>{{ leader.name }}</h3>
+          <p>{{ leader.role }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+  @if (smallLeaders().length) {
+    <div class="leader-more">
+      <span class="label">Also guiding us</span>
+      <ul class="leader-chips plain-list">
+        @for (leader of smallLeaders(); track leader.id) {
+          <li class="leader-chip">
+            <app-avatar size="sm" [photo]="leader.photo" />
+            <div>
+              <h3>{{ leader.name }}</h3>
+              <p>{{ leader.role }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>
+
+@if (churchPhotos().length) {
+  <section class="container section" aria-labelledby="church-h">
+    <app-carousel [slides]="churchPhotos()" label="Our church">
+      <span class="label">Our church</span>
+      <h2 id="church-h">Life at St Stephen's</h2>
+    </app-carousel>
+  </section>
+}
+
+<app-video-section
+  [heading]="home().youtubeHeading"
+  [lead]="home().youtubeText"
+  headingId="home-video-h"
+/>
+
+<section class="container section" aria-labelledby="news-h">
+  <div class="section-head">
+    <div>
+      <span class="label">News</span>
+      <h2 id="news-h">Latest news</h2>
+    </div>
+    <a class="btn btn--ghost" routerLink="/news">All news <app-icon name="arrow-right" /></a>
+  </div>
+  <div class="grid-3">
+    @for (post of latest(); track post.id) {
+      <app-news-card [post]="post" />
+    }
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="gal-h">
+  <div class="section-head">
+    <div>
+      <span class="label">Gallery</span>
+      <h2 id="gal-h">Moments from our unit</h2>
+    </div>
+    <a class="btn btn--ghost" routerLink="/gallery">Full gallery <app-icon name="arrow-right" /></a>
+  </div>
+  <ul class="grid-4 plain-list">
+    @for (photo of highlights(); track photo.url; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="tile"
+          (click)="openPhoto(i)"
+          [attr.aria-label]="'View photo: ' + photo.alt"
+        >
+          <app-picture [image]="photo" sizes="(min-width: 900px) 25vw, 50vw" [priority]="i === 0" />
+        </button>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="container section" aria-labelledby="loc-h">
+  <div class="card glass location">
+    <div>
+      <span class="label">Visit us</span>
+      <h2 id="loc-h">Join us for worship</h2>
+      <p>{{ site().churchName }}</p>
+    </div>
+    <a class="btn" [href]="site().mapUrl" target="_blank" rel="noopener noreferrer">
+      <app-icon name="pin" /> Location
+    </a>
+  </div>
+</section>
+<app-lightbox [photos]="highlights()" />

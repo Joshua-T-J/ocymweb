@@ -1,0 +1,43 @@
+<div class="section-head">
+  <div>
+    <span class="label">{{ site().youtubeLabel }}</span>
+    <h2 [id]="headingId()">{{ heading() }}</h2>
+  </div>
+  <a class="btn btn--ghost" [href]="site().youtubeUrl" target="_blank" rel="noopener noreferrer">
+    <app-icon name="youtube" /> All videos
+  </a>
+</div>
+
+@if (featured(); as video) {
+  <article class="news-feature video-feature">
+    <app-youtube-player [video]="video" />
+    <div>
+      <span class="label"
+        ><time [attr.datetime]="video.publishedAt">{{
+          video.publishedAt | date: 'd MMM y' : '+0530'
+        }}</time></span
+      >
+      <h3>{{ video.title }}</h3>
+    </div>
+  </article>
+  @if (more().length) {
+    <ul class="grid-3 plain-list video-grid">
+      @for (item of more(); track item.id) {
+        <li class="video-card">
+          <app-youtube-player [video]="item" />
+          <h3>{{ item.title }}</h3>
+        </li>
+      }
+    </ul>
+  }
+} @else {
+  <article class="news-feature video-feature">
+    <div>
+      <h3>Watch our latest videos</h3>
+      <p>{{ lead() }}</p>
+      <a class="btn" [href]="site().youtubeUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="youtube" /> Watch on YouTube
+      </a>
+    </div>
+  </article>
+}

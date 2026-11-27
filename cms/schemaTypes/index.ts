@@ -1,0 +1,19 @@
+import { album } from './album';
+import { churchPhoto } from './churchPhoto';
+import { historyPage } from './historyPage';
+import { homePage } from './homePage';
+import { leader } from './leader';
+import { newsPost } from './newsPost';
+import { pillar } from './pillar';
+import { siteSettings } from './siteSettings';
+
+export const schemaTypes = [
+  siteSettings,
+  homePage,
+  historyPage,
+  pillar,
+  leader,
+  album,
+  newsPost,
+  churchPhoto,
+];
