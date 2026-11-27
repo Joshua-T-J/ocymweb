@@ -73,6 +73,12 @@
   "home": {
     "heroHeading": "St Stephen's OCYM Pandithitta",
     "heroText": "St Stephen's Orthodox Christian Youth Movement, Pandithitta — Official Website.",
+    "heroImage": {
+      "url": "/images/church/st-stephen.jpg",
+      "width": 1000,
+      "height": 1250,
+      "alt": "Icon of St Stephen, the patron saint of the church"
+    },
     "aboutHeading": "Youth wing of the Malankara Orthodox Syrian Church",
     "aboutBody": [
       {

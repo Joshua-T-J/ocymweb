@@ -38,6 +38,14 @@ export class Home {
   protected readonly churchPhotos = this.store.churchPhotos;
   protected readonly parallax = this.store.parallaxPhoto;
   protected readonly highlights = this.store.highlights;
+  protected readonly badgeText = 'PANDITHITTA \u00b7 KOLLAM DIOCESE \u00b7 OCYM \u00b7';
+  protected readonly heroChurch = computed(() => this.parallax()?.image);
+  /** The last word of the heading is highlighted; the rest reads as plain text. */
+  protected readonly heroTitle = computed(() => {
+    const words = this.home().heroHeading.trim().split(/\s+/);
+    const accent = words.length > 1 ? (words.pop() ?? '') : '';
+    return { lead: words.join(' '), accent };
+  });
   protected readonly latest = computed(() => this.store.news().slice(0, 3));
   protected readonly smallLeaders = computed(() => [
     ...this.leaders().officer,

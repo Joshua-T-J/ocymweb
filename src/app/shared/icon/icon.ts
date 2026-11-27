@@ -6,6 +6,7 @@ export type IconName =
   | 'chevron-left'
   | 'chevron-right'
   | 'arrow-right'
+  | 'arrow-up'
   | 'phone'
   | 'pin'
   | 'facebook'

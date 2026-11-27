@@ -17,6 +17,21 @@ export const homePage = defineType({
       rows: 3,
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: 'heroImage',
+      title: 'Hero image (patron saint)',
+      description: 'Portrait image shown beside the hero heading. Add alt text for screen readers.',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt text',
+          type: 'string',
+          validation: (r) => r.required(),
+        }),
+      ],
+    }),
     text('aboutHeading', 'About heading'),
     richText('aboutBody', 'About text'),
     text('youtubeHeading', 'YouTube heading'),

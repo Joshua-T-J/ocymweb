@@ -10,7 +10,8 @@ export const SANITY_QUERY = /* groq */ `{
     "defaultOgImage": defaultOgImage{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
   },
   "home": *[_type == "homePage"][0]{
-    heroHeading, heroText, aboutHeading, aboutBody, youtubeHeading, youtubeText, guidanceIntro
+    heroHeading, heroText, aboutHeading, aboutBody, youtubeHeading, youtubeText, guidanceIntro,
+    "heroImage": heroImage{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
   },
   "pillars": *[_type == "pillar"]{
     "id": _id, title, verse, reference, order,

@@ -1,40 +1,49 @@
-<section class="top">
+<section class="top top--home">
   <div class="container hero-grid">
-    <div>
-      <span class="label">{{ site().churchName }}</span>
-      <h1>{{ home().heroHeading }}</h1>
+    <div class="hero-copy">
+      <span class="hero-eyebrow">{{ site().churchName }}</span>
+      <h1>
+        {{ heroTitle().lead }}
+        @if (heroTitle().accent) {
+          <span class="hero-accent">{{ heroTitle().accent }}</span>
+        }
+      </h1>
       <p>{{ home().heroText }}</p>
       <div class="top__actions">
         <a class="btn" routerLink="/news">Latest news <app-icon name="arrow-right" /></a>
         <a class="btn btn--ghost" routerLink="/gallery">Photo gallery</a>
       </div>
-      <ul class="hero-social" aria-label="Follow us">
-        <li>
-          <a
-            class="social-btn"
-            [href]="site().facebookUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            ><app-icon name="facebook"
-          /></a>
-        </li>
-        <li>
-          <a
-            class="social-btn"
-            [href]="site().youtubeUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="YouTube"
-            ><app-icon name="youtube"
-          /></a>
-        </li>
-      </ul>
+      <ol class="hero-pillars" aria-label="What we do">
+        @for (pillar of pillars(); track pillar.id; let i = $index) {
+          <li>
+            <span class="hero-pillars__num">0{{ i + 1 }}</span>
+            <span class="hero-pillars__name">{{ pillar.title }}</span>
+          </li>
+        }
+      </ol>
     </div>
-    <div class="emblem" aria-hidden="true">
-      <span class="emblem__blob emblem__blob--back"></span>
-      <span class="emblem__blob emblem__blob--mid"></span>
-      <div class="emblem__card">
+
+    <div class="hero-art">
+      <span class="hero-art__disc" aria-hidden="true"></span>
+      @if (home().heroImage; as patron) {
+        <figure class="hero-art__patron">
+          <app-picture [image]="patron" sizes="(min-width: 900px) 30vw, 70vw" [priority]="true" />
+        </figure>
+      }
+      @if (heroChurch(); as church) {
+        <figure class="hero-art__church">
+          <app-picture [image]="church" sizes="(min-width: 900px) 30vw, 70vw" />
+        </figure>
+      }
+      <div class="hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 184 184" focusable="false">
+          <defs>
+            <path id="hero-badge-ring" d="M92 92 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0" />
+          </defs>
+          <text>
+            <textPath href="#hero-badge-ring">{{ badgeText }}</textPath>
+          </text>
+        </svg>
         <img
           [src]="site().logo.url"
           [attr.width]="site().logo.width"

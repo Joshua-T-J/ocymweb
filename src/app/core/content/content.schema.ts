@@ -91,6 +91,7 @@ export const siteSchema = z.strictObject({
 export const homeSchema = z.strictObject({
   heroHeading: z.string().min(1),
   heroText: z.string().min(1),
+  heroImage: imageSchema.optional(),
   aboutHeading: z.string().min(1),
   aboutBody: richTextSchema,
   youtubeHeading: z.string().min(1),

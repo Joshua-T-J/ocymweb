@@ -1,9 +1,40 @@
-/* Header sits transparently on top of each page's gradient hero. */
+/* Sticky header: transparent over the hero, then condenses onto a frosted background. */
 .site-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 20;
   display: block;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), rgb(230 189 27 / 0%));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  &.is-scrolled {
+    background: rgb(255 253 246 / 88%);
+    box-shadow: 0 8px 28px rgb(77 16 26 / 12%);
+    backdrop-filter: blur(14px);
+
+    &::after {
+      transform: scaleX(1);
+    }
+    .site-header__bar {
+      padding-block: 8px;
+    }
+    .brand img {
+      height: 38px;
+    }
+  }
 }
 
 .site-header__bar {
@@ -11,6 +42,16 @@
   align-items: center;
   gap: 20px;
   padding-block: 20px;
+  transition: padding-block 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::after,
+  .site-header__bar,
+  .brand img {
+    transition: none;
+  }
 }
 
 .brand {
@@ -24,6 +65,7 @@
 .brand img {
   width: auto;
   height: 48px;
+  transition: height 0.35s ease;
 }
 
 .site-nav {
@@ -223,8 +265,40 @@
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
+  align-items: center;
   font-size: 13px;
   color: var(--muted);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 700 14px/1 var(--font);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s;
+
+  &:hover {
+    background: #f0c933;
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
 }
 
 @media (max-width: 760px) {
