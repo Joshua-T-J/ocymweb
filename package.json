@@ -5,7 +5,7 @@
     "ng": "ng",
     "prestart": "npm run content",
     "start": "ng serve",
-    "content": "tsx scripts/fetch-content.ts",
+    "content": "tsx --env-file-if-exists=.env.local scripts/fetch-content.ts",
     "check:security": "tsx scripts/check-security.ts",
     "generate:seo": "tsx scripts/generate-seo-files.ts",
     "format": "prettier --write .",
@@ -14,7 +14,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "npm run content && npm run typecheck && npm run check:security && ng test --no-watch",
     "typecheck": "tsc -p tsconfig.node.json",
-    "import:sanity": "tsx scripts/import-to-sanity.ts"
+    "typecheck:cms": "npm --prefix cms run typecheck",
+    "import:sanity": "tsx --env-file-if-exists=.env.local scripts/import-to-sanity.ts"
   },
   "private": true,
   "packageManager": "npm@11.21.0",
