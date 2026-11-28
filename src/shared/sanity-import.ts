@@ -160,6 +160,8 @@ export class DocumentBuilder {
           youtubeHeading: home.youtubeHeading,
           youtubeText: home.youtubeText,
           guidanceIntro: home.guidanceIntro,
+          seoTitle: home.seoTitle,
+          seoDescription: home.seoDescription,
         }),
         aboutBody: richTextToPortableText(home.aboutBody, 'about'),
       },

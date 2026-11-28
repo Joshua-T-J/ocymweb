@@ -28,9 +28,10 @@ export class SeoService {
 
   update(page: SeoPage): void {
     const site = this.store.site();
-    const fullTitle = page.path === '/' ? site.unitName : `${page.title} | ${site.unitName}`;
+    const fullTitle = page.path === '/' ? page.title : `${page.title} | ${site.unitName}`;
     const url = absoluteUrl(site.siteUrl, page.path);
     const image = page.image ?? site.defaultOgImage;
+    const imageUrl = absoluteUrl(site.siteUrl, image.url);
 
     this.titleService.setTitle(fullTitle);
     this.tag('name', 'description', page.description);
@@ -40,12 +41,12 @@ export class SeoService {
     this.tag('property', 'og:description', page.description);
     this.tag('property', 'og:type', page.type ?? 'website');
     this.tag('property', 'og:url', url);
-    this.tag('property', 'og:image', image.url);
+    this.tag('property', 'og:image', imageUrl);
     this.tag('property', 'og:image:alt', image.alt);
     this.tag('name', 'twitter:card', 'summary_large_image');
     this.tag('name', 'twitter:title', fullTitle);
     this.tag('name', 'twitter:description', page.description);
-    this.tag('name', 'twitter:image', image.url);
+    this.tag('name', 'twitter:image', imageUrl);
     this.setCanonical(url);
     this.setJsonLd(page.jsonLd ?? []);
   }

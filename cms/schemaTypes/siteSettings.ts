@@ -21,6 +21,15 @@ export const siteSettings = defineType({
       validation: (r) => r.required().max(160),
     }),
     defineField({
+      name: 'alternateNames',
+      title: 'Other names people search for',
+      description:
+        'For example "Pandithitta Palli Youth Movement". Helps Google connect these searches to the site. Add up to 8.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'string', validation: (r) => r.required() })],
+      validation: (r) => r.max(8),
+    }),
+    defineField({
       name: 'churchName',
       title: 'Church name',
       type: 'string',

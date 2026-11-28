@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-11-27T00:00:00+05:30",
   "site": {
-    "siteUrl": "https://ocym-pandithitta.vercel.app",
+    "siteUrl": "https://ocympandithitta.vercel.app",
     "unitName": "St Stephen's OCYM Pandithitta",
     "tagline": "St Stephen's Orthodox Christian Youth Movement, Pandithitta — Official Website.",
     "churchName": "St Stephen's Orthodox Church, Pandithitta",
@@ -68,7 +68,14 @@
       "height": 1200,
       "alt": "St Stephen's Orthodox Church, Pandithitta"
     },
-    "creditLine": "Created by JTJ Creations, Pandithitta"
+    "creditLine": "Created by JTJ Creations, Pandithitta",
+    "alternateNames": [
+      "OCYM Pandithitta",
+      "Pandithitta Palli Youth Movement",
+      "Pandithitta Orthodox Church Youth Movement",
+      "St Stephen's Orthodox Church Pandithitta",
+      "Pandithitta Palli"
+    ]
   },
   "home": {
     "heroHeading": "St Stephen's OCYM Pandithitta",
@@ -81,6 +88,15 @@
     },
     "aboutHeading": "Youth wing of the Malankara Orthodox Syrian Church",
     "aboutBody": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "St Stephen's OCYM Pandithitta is the Orthodox Christian Youth Movement of St Stephen's Orthodox Church, Pandithitta (Pandithitta Palli), Thalavoor, Kollam, Kerala."
+          }
+        ]
+      },
       {
         "type": "paragraph",
         "children": [
@@ -111,7 +127,9 @@
     ],
     "youtubeHeading": "Watch Stephanian Media",
     "youtubeText": "Services and events from St Stephen's, Pandithitta, on our YouTube channel.",
-    "guidanceIntro": "The Church fathers who guide the Orthodox Christian Youth Movement and the parishes of the Kollam region."
+    "guidanceIntro": "The Church fathers who guide the Orthodox Christian Youth Movement and the parishes of the Kollam region.",
+    "seoTitle": "OCYM Pandithitta | St Stephen's Orthodox Church Youth Movement",
+    "seoDescription": "Official website of St Stephen's OCYM Pandithitta, the youth movement of St Stephen's Orthodox Church (Pandithitta Palli), Thalavoor, Kollam, Kerala."
   },
   "pillars": [
     {
