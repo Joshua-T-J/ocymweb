@@ -93,6 +93,8 @@ export const siteSchema = z.strictObject({
   logo: imageSchema,
   defaultOgImage: imageSchema,
   creditLine: z.string().min(1),
+  /** Other names people search for, e.g. "Pandithitta Palli Youth Movement". Used in structured data only. */
+  alternateNames: z.array(z.string().min(1)).max(8).optional(),
 });
 
 export const homeSchema = z.strictObject({
@@ -104,6 +106,8 @@ export const homeSchema = z.strictObject({
   youtubeHeading: z.string().min(1),
   youtubeText: z.string().min(1),
   guidanceIntro: z.string().min(1),
+  seoTitle: z.string().min(1).max(70).optional(),
+  seoDescription: z.string().min(1).max(160).optional(),
 });
 
 export const pillarSchema = z.strictObject({

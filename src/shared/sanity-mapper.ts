@@ -6,12 +6,12 @@ import { portableTextToRichText, type PtBlock } from './portable-text';
 export const CORE_QUERY = /* groq */ `{
   "site": *[_type == "siteSettings"][0]{
     siteUrl, unitName, tagline, churchName, addressLines, phone, mapUrl, facebookUrl, youtubeUrl,
-    youtubeLabel, footerLinks[]{label, url}, resourceLinks[]{label, url}, creditLine,
+    youtubeLabel, footerLinks[]{label, url}, resourceLinks[]{label, url}, creditLine, alternateNames,
     "logo": logo{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height},
     "defaultOgImage": defaultOgImage{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
   },
   "home": *[_type == "homePage"][0]{
-    heroHeading, heroText, aboutHeading, aboutBody, youtubeHeading, youtubeText, guidanceIntro,
+    heroHeading, heroText, aboutHeading, aboutBody, youtubeHeading, youtubeText, guidanceIntro, seoTitle, seoDescription,
     "heroImage": heroImage{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
   },
   "pillars": *[_type == "pillar"]{

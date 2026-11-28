@@ -3,6 +3,9 @@ import type { ContentImage, NewsPost, SiteSettings } from '../content/content.sc
 export type JsonLd = Record<string, unknown>;
 
 export function absoluteUrl(siteUrl: string, path: string): string {
+  if (/^https?:\/\//.test(path)) {
+    return path; // Already absolute, e.g. an image on the Sanity CDN.
+  }
   const base = siteUrl.replace(/\/+$/, '');
   if (!path || path === '/') {
     return `${base}/`;
@@ -10,16 +13,26 @@ export function absoluteUrl(siteUrl: string, path: string): string {
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+/** Reads the pin position out of a Google Maps place link (`...!3d9.05!4d76.80...`). */
+function coordinates(mapUrl: string): { latitude: number; longitude: number } | null {
+  const match = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(mapUrl);
+  return match ? { latitude: Number(match[1]), longitude: Number(match[2]) } : null;
+}
+
 export function churchJsonLd(site: SiteSettings): JsonLd {
+  const point = coordinates(site.mapUrl);
   return {
     '@context': 'https://schema.org',
     '@type': 'Church',
+    '@id': `${absoluteUrl(site.siteUrl, '/')}#church`,
     name: site.churchName,
-    alternateName: site.unitName,
+    alternateName: [site.unitName, ...(site.alternateNames ?? [])],
     url: absoluteUrl(site.siteUrl, '/'),
-    logo: site.logo.url,
-    image: site.defaultOgImage.url,
+    logo: absoluteUrl(site.siteUrl, site.logo.url),
+    image: absoluteUrl(site.siteUrl, site.defaultOgImage.url),
     telephone: site.phone,
+    hasMap: site.mapUrl,
+    ...(point ? { geo: { '@type': 'GeoCoordinates', ...point } } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Pandithitta, Thalavoor',
@@ -32,13 +45,26 @@ export function churchJsonLd(site: SiteSettings): JsonLd {
   };
 }
 
+/** Tells Google the site's name and the other names it goes by. */
+export function websiteJsonLd(site: SiteSettings): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.unitName,
+    alternateName: site.alternateNames ?? [],
+    url: absoluteUrl(site.siteUrl, '/'),
+    inLanguage: ['en', 'ml'],
+    publisher: { '@id': `${absoluteUrl(site.siteUrl, '/')}#church` },
+  };
+}
+
 export function newsArticleJsonLd(post: NewsPost, site: SiteSettings): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: post.title,
     description: post.excerpt,
-    image: [post.cover.url],
+    image: [absoluteUrl(site.siteUrl, post.cover.url)],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     mainEntityOfPage: absoluteUrl(site.siteUrl, `/news/${post.slug}`),
@@ -46,7 +72,7 @@ export function newsArticleJsonLd(post: NewsPost, site: SiteSettings): JsonLd {
     publisher: {
       '@type': 'Organization',
       name: site.unitName,
-      logo: { '@type': 'ImageObject', url: site.logo.url },
+      logo: { '@type': 'ImageObject', url: absoluteUrl(site.siteUrl, site.logo.url) },
     },
   };
 }
@@ -61,7 +87,7 @@ export function imageGalleryJsonLd(
     '@type': 'ImageGallery',
     name: `${album.title} photos`,
     url: absoluteUrl(site.siteUrl, `/gallery/${album.slug}`),
-    image: photos.slice(0, 12).map((photo: ContentImage) => photo.url),
+    image: photos.slice(0, 12).map((photo: ContentImage) => absoluteUrl(site.siteUrl, photo.url)),
   };
 }
 

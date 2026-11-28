@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentStore } from '../../core/content/content.store';
-import { churchJsonLd } from '../../core/seo/json-ld';
+import { churchJsonLd, websiteJsonLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
 import { Avatar } from '../../shared/avatar/avatar';
 import { Carousel } from '../../shared/carousel/carousel';
@@ -54,10 +54,10 @@ export class Home {
 
   constructor() {
     inject(SeoService).update({
-      title: this.site().unitName,
-      description: this.site().tagline,
+      title: this.home().seoTitle ?? this.site().unitName,
+      description: this.home().seoDescription ?? this.site().tagline,
       path: '/',
-      jsonLd: [churchJsonLd(this.site())],
+      jsonLd: [churchJsonLd(this.site()), websiteJsonLd(this.site())],
     });
   }
 
