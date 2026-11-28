@@ -569,3 +569,112 @@ textarea.input {
   margin: 12px 0 0;
   font: 600 16px/1.35 var(--font);
 }
+
+/* News filters: category chips plus a language switch */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 32px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    color: var(--muted);
+    font: 500 14px/1 var(--font);
+    text-decoration: none;
+
+    &[lang='ml'] {
+      font-family: var(--font-ml);
+    }
+
+    &[aria-current='page'] {
+      background: var(--maroon);
+      color: #fff1bf;
+      font-weight: 700;
+    }
+  }
+}
+
+.lang-badge {
+  display: inline-block;
+  margin-inline: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--butter);
+  color: var(--maroon);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+
+  &[lang='ml'] {
+    background: var(--maroon);
+    color: #fff1bf;
+    font-family: var(--font-ml);
+  }
+}
+
+/* Malayalam needs more line height than Latin text */
+[lang='ml'] {
+  h1,
+  h2,
+  h3 {
+    line-height: 1.5;
+  }
+
+  p {
+    line-height: 1.9;
+  }
+}
+
+/* Breadcrumb */
+.top--crumbs {
+  padding-top: 112px;
+  padding-bottom: 32px;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+
+  li + li::before {
+    content: '›';
+    margin-right: 10px;
+    color: var(--muted);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--btn);
+    font-weight: 600;
+  }
+
+  [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+}

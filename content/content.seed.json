@@ -161,7 +161,13 @@
       "role": "Catholicos of the East and Malankara Metropolitan",
       "tagline": "Patron of OCYM",
       "group": "patron",
-      "order": 1
+      "order": 1,
+      "photo": {
+        "url": "/images/people/marthomamathewslll-avatar.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of H.H. Baselios Marthoma Mathews III"
+      }
     },
     {
       "id": "leader-yulios",
@@ -169,7 +175,13 @@
       "role": "Metropolitan, Kunnamkulam Diocese",
       "tagline": "OCYM President",
       "group": "metropolitan",
-      "order": 2
+      "order": 2,
+      "photo": {
+        "url": "/images/people/yulios-avatar.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of H.G. Dr. Geevarghese Mar Yulios"
+      }
     },
     {
       "id": "leader-dionysius",
@@ -177,7 +189,13 @@
       "role": "Metropolitan, Kollam Diocese",
       "tagline": "Diocesan Metropolitan",
       "group": "metropolitan",
-      "order": 3
+      "order": 3,
+      "photo": {
+        "url": "/images/people/dionysius-avatar.jpg",
+        "width": 480,
+        "height": 480,
+        "alt": "Portrait of H.G. Joseph Mar Dionysius"
+      }
     },
     {
       "id": "leader-vice-president",

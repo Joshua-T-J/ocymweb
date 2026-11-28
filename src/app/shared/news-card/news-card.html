@@ -4,9 +4,11 @@
       <app-picture [image]="post().cover" sizes="(min-width: 900px) 33vw, 100vw" />
     </span>
   </div>
-  <div class="ncard__body">
+  <div class="ncard__body" [attr.lang]="post().language">
     <div class="label">
-      {{ post().category }} ·
+      {{ post().category }}
+      <span class="lang-badge" [attr.lang]="post().language">{{ languageLabel() }}</span>
+      ·
       <time [attr.datetime]="post().publishedAt">{{
         post().publishedAt | date: 'd MMM y' : '+0530'
       }}</time>

@@ -39,7 +39,7 @@ export const ALBUMS_QUERY = /* groq */ `*[_type == "album" && defined(slug.curre
 }`;
 
 export const NEWS_QUERY = /* groq */ `*[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc, _id asc) [$from...$to]{
-  "id": _id, "slug": slug.current, title, category, publishedAt,
+  "id": _id, "slug": slug.current, title, category, "language": coalesce(language, "en"), publishedAt,
   "updatedAt": coalesce(_updatedAt, publishedAt),
   excerpt, body, externalVideoUrl, seoTitle, seoDescription,
   "cover": cover{alt, caption, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip},

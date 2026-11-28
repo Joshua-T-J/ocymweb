@@ -3,24 +3,38 @@ import {
   albumPageParams,
   categoryFromKey,
   galleryPageParams,
+  languageFromKey,
   newsCategoryPageParams,
   newsCategoryParams,
+  newsLanguageCategoryPageParams,
+  newsLanguageCategoryParams,
+  newsLanguagePageParams,
+  newsLanguageParams,
+  newsListCommands,
   newsPageParams,
   videoPageParams,
 } from './list-routes';
 
 const iso = '2026-01-01T00:00:00+05:30';
-const index = (events: number, media: number): SiteIndex => ({
+const index = (events: number, media: number, mlEvents = 0): SiteIndex => ({
   generatedAt: iso,
   news: [
     ...Array.from({ length: events }, (_, i) => ({
       slug: `e-${i}`,
       category: 'Events' as const,
+      language: 'en' as const,
+      updatedAt: iso,
+    })),
+    ...Array.from({ length: mlEvents }, (_, i) => ({
+      slug: `ml-${i}`,
+      category: 'Events' as const,
+      language: 'ml' as const,
       updatedAt: iso,
     })),
     ...Array.from({ length: media }, (_, i) => ({
       slug: `m-${i}`,
       category: 'Media' as const,
+      language: 'en' as const,
       updatedAt: iso,
     })),
   ],
@@ -36,12 +50,40 @@ describe('list routes', () => {
     expect(newsPageParams(index(600, 400))).toHaveLength(83);
   });
 
-  it('plans only categories that have posts, and their deeper pages', () => {
-    expect(newsCategoryParams(index(3, 0))).toEqual([{ category: 'events' }]);
+  it('builds page 1 of every category (even empty, so filter links never 404) and deeper pages', () => {
+    expect(newsCategoryParams(index(3, 0))).toEqual([
+      { category: 'events' },
+      { category: 'programmes' },
+      { category: 'announcements' },
+      { category: 'media' },
+    ]);
     expect(newsCategoryPageParams(index(25, 3))).toEqual([
       { category: 'events', page: '2' },
       { category: 'events', page: '3' },
     ]);
+  });
+
+  it('plans language lists, alone and combined with a category', () => {
+    const idx = index(3, 0, 13);
+    expect(newsLanguageParams(idx)).toEqual([{ language: 'en' }, { language: 'ml' }]);
+    expect(newsLanguagePageParams(idx)).toEqual([{ language: 'ml', page: '2' }]);
+    expect(newsLanguageCategoryParams(idx)).toHaveLength(8);
+    expect(newsLanguageCategoryPageParams(idx)).toEqual([
+      { language: 'ml', category: 'events', page: '2' },
+    ]);
+  });
+
+  it('builds router commands for any filter combination', () => {
+    expect(newsListCommands(null, null)).toEqual(['/news']);
+    expect(newsListCommands('ml', 'Events')).toEqual([
+      '/news',
+      'language',
+      'ml',
+      'category',
+      'events',
+    ]);
+    expect(languageFromKey('ml')).toBe('ml');
+    expect(languageFromKey('fr')).toBeNull();
   });
 
   it('plans gallery, album and video pages from counts', () => {

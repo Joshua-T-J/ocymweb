@@ -1,7 +1,8 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { NewsSummary } from '../../core/content/content.schema';
+import { NEWS_LANGUAGE_LABELS } from '../../core/content/news-languages';
 import { Picture } from '../picture/picture';
 
 @Component({
@@ -12,4 +13,5 @@ import { Picture } from '../picture/picture';
 })
 export class NewsCard {
   readonly post = input.required<NewsSummary>();
+  protected readonly languageLabel = computed(() => NEWS_LANGUAGE_LABELS[this.post().language]);
 }

@@ -4,7 +4,7 @@ import { defineArrayMember, defineField } from 'sanity';
 const HTTPS = /^https:\/\//;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** These words are part of the website's own page addresses (/news/page/2), so they cannot be slugs. */
-const RESERVED_SLUGS: ReadonlySet<string> = new Set(['page', 'category']);
+const RESERVED_SLUGS: ReadonlySet<string> = new Set(['page', 'category', 'language']);
 
 export const httpsUrl = (name: string, title: string) =>
   defineField({

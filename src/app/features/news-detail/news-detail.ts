@@ -2,6 +2,8 @@ import { httpResource } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { categoryKey } from '../../core/content/list-routes';
+import { NEWS_LANGUAGE_LABELS } from '../../core/content/news-languages';
 import { dataUrl, postPath } from '../../core/content/data-paths';
 import type { NewsPost } from '../../core/content/content.schema';
 import { ContentStore } from '../../core/content/content.store';
@@ -36,6 +38,11 @@ export class NewsDetail {
   protected readonly notFound = computed(
     () => this.resource.error() !== undefined && !this.resource.isLoading(),
   );
+  protected readonly categoryKey = categoryKey;
+  protected readonly languageLabel = computed(() => {
+    const post = this.post();
+    return post ? NEWS_LANGUAGE_LABELS[post.language] : '';
+  });
   protected readonly gallery = computed(() => this.post()?.gallery ?? []);
   protected readonly related = computed(() => {
     const current = this.slug();
@@ -70,6 +77,7 @@ export class NewsDetail {
             [
               { name: 'Home', path: '/' },
               { name: 'News', path: '/news' },
+              { name: post.category, path: `/news/category/${categoryKey(post.category)}` },
               { name: post.title, path },
             ],
             site,

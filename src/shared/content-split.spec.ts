@@ -16,6 +16,7 @@ function bigSnapshot(posts: number, photos: number) {
     id: `p${i}`,
     slug: `post-${i}`,
     category: (['Events', 'Programmes', 'Announcements', 'Media'] as const)[i % 4]!,
+    language: i % 5 === 0 ? ('ml' as const) : ('en' as const),
     publishedAt: new Date(Date.UTC(2020, 0, 1) + i * 86_400_000).toISOString(),
     updatedAt: new Date(Date.UTC(2020, 0, 1) + i * 86_400_000).toISOString(),
   }));
@@ -38,7 +39,7 @@ describe('splitSnapshot', () => {
 
   it('covers every post exactly once per list and writes one file per post', () => {
     const { files } = splitSnapshot(bigSnapshot(1000, 10));
-    const allPages = [...files.keys()].filter((k) => k.startsWith('news-pages/all/'));
+    const allPages = [...files.keys()].filter((k) => k.startsWith('news-pages/all/all/'));
     expect(allPages).toHaveLength(84);
     const slugs = allPages.flatMap((k) =>
       (files.get(k) as { items: { slug: string }[] }).items.map((i) => i.slug),
@@ -47,9 +48,19 @@ describe('splitSnapshot', () => {
     expect([...files.keys()].filter((k) => k.startsWith('posts/'))).toHaveLength(1000);
   });
 
+  it('writes a list per language and per language and category', () => {
+    const { files } = splitSnapshot(bigSnapshot(100, 10));
+    const total = (key: string) => (files.get(key) as { total: number }).total;
+    expect(total('news-pages/ml/all/1.json')).toBe(20);
+    expect(total('news-pages/en/all/1.json')).toBe(80);
+    expect(files.has('news-pages/ml/events/1.json')).toBe(true);
+    const ml = files.get('news-pages/ml/all/1.json') as { items: { language: string }[] };
+    expect(ml.items.every((item) => item.language === 'ml')).toBe(true);
+  });
+
   it('lists newest news first and keeps list items free of the body', () => {
     const { files } = splitSnapshot(bigSnapshot(30, 10));
-    const first = files.get('news-pages/all/1.json') as { items: Record<string, unknown>[] };
+    const first = files.get('news-pages/all/all/1.json') as { items: Record<string, unknown>[] };
     expect(first.items[0]?.['slug']).toBe('post-29');
     expect(first.items[0]).not.toHaveProperty('body');
   });
@@ -64,6 +75,7 @@ describe('splitSnapshot', () => {
   it('still writes page 1 of empty lists so a request can never 404', () => {
     const { files } = splitSnapshot({ ...base, news: [], videos: [] });
     expect(files.get('videos/1.json')).toEqual({ page: 1, pageCount: 1, total: 0, items: [] });
-    expect(files.has('news-pages/events/1.json')).toBe(true);
+    expect(files.has('news-pages/all/events/1.json')).toBe(true);
+    expect(files.has('news-pages/ml/media/1.json')).toBe(true);
   });
 });

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { NEWS_CATEGORIES } from './news-categories';
+import { NEWS_LANGUAGES } from './news-languages';
 
 /**
  * Single source of truth for the content contract.
@@ -24,7 +25,7 @@ const slug = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase letters, numbers and dashes');
 
 /** Words used by list URLs (`/news/page/2`, `/news/category/events`); a post or album cannot take them. */
-export const RESERVED_SLUGS: ReadonlySet<string> = new Set(['page', 'category']);
+export const RESERVED_SLUGS: ReadonlySet<string> = new Set(['page', 'category', 'language']);
 const contentSlug = slug.refine((value) => !RESERVED_SLUGS.has(value), {
   message: 'This web address is reserved; choose another',
 });
@@ -136,12 +137,15 @@ export const albumSchema = z.strictObject({
 });
 
 export const newsCategorySchema = z.enum(NEWS_CATEGORIES);
+export const newsLanguageSchema = z.enum(NEWS_LANGUAGES);
 
 export const newsPostSchema = z.strictObject({
   id: z.string().min(1),
   slug: contentSlug,
   title: z.string().min(1).max(110),
   category: newsCategorySchema,
+  /** One post is written in one language; a story in both languages is two posts. */
+  language: newsLanguageSchema.default('en'),
   publishedAt: z.string().datetime({ offset: true }),
   updatedAt: z.string().datetime({ offset: true }),
   excerpt: z.string().min(1).max(200),
@@ -182,6 +186,7 @@ export const newsSummarySchema = newsPostSchema.pick({
   slug: true,
   title: true,
   category: true,
+  language: true,
   publishedAt: true,
   excerpt: true,
   cover: true,
@@ -238,6 +243,7 @@ export const siteIndexSchema = z.strictObject({
     z.strictObject({
       slug: contentSlug,
       category: newsCategorySchema,
+      language: newsLanguageSchema,
       updatedAt: z.string().datetime({ offset: true }),
     }),
   ),

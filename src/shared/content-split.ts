@@ -11,6 +11,7 @@ import {
   sortNewsNewestFirst,
 } from '../app/core/content/content.selectors';
 import { NEWS_CATEGORIES } from '../app/core/content/news-categories';
+import { NEWS_LANGUAGES } from '../app/core/content/news-languages';
 import {
   ALL,
   galleryPagePath,
@@ -35,8 +36,8 @@ export interface SplitResult {
 }
 
 export function toSummary(post: ContentSnapshot['news'][number]): NewsSummary {
-  const { id, slug, title, category, publishedAt, excerpt, cover } = post;
-  return { id, slug, title, category, publishedAt, excerpt, cover };
+  const { id, slug, title, category, language, publishedAt, excerpt, cover } = post;
+  return { id, slug, title, category, language, publishedAt, excerpt, cover };
 }
 
 export function splitSnapshot(snapshot: ContentSnapshot): SplitResult {
@@ -48,17 +49,18 @@ export function splitSnapshot(snapshot: ContentSnapshot): SplitResult {
     (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
   );
 
-  // News: one paged list per category plus "all".
-  const lists: [string, readonly NewsSummary[]][] = [
-    [ALL, summaries],
-    ...NEWS_CATEGORIES.map((category): [string, readonly NewsSummary[]] => [
-      categoryKey(category),
-      summaries.filter((item) => item.category === category),
-    ]),
-  ];
-  for (const [key, items] of lists) {
-    for (const page of paginate(items, PAGE_SIZES.news)) {
-      files.set(newsPagePath(key, page.page), page);
+  // News: one paged list per language x category combination ("all" included).
+  for (const language of [ALL, ...NEWS_LANGUAGES]) {
+    for (const category of [ALL, ...NEWS_CATEGORIES]) {
+      const items = summaries.filter(
+        (item) =>
+          (language === ALL || item.language === language) &&
+          (category === ALL || item.category === category),
+      );
+      const categorySegment = category === ALL ? ALL : categoryKey(category);
+      for (const page of paginate(items, PAGE_SIZES.news)) {
+        files.set(newsPagePath(language, categorySegment, page.page), page);
+      }
     }
   }
   for (const post of news) {
@@ -108,6 +110,7 @@ export function splitSnapshot(snapshot: ContentSnapshot): SplitResult {
     news: news.map((post) => ({
       slug: post.slug,
       category: post.category,
+      language: post.language,
       updatedAt: post.updatedAt,
     })),
     albums: albums.map((album) => ({ slug: album.slug, photoCount: album.photos.length })),

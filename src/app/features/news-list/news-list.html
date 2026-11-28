@@ -3,28 +3,46 @@
   heading="News and announcements"
   lead="Events, programmes and updates from the unit."
 />
-<app-video-section />
 
 <section class="container section" [attr.aria-busy]="loading()">
-  <nav class="chips" aria-label="Filter by category">
-    <a
-      class="chip"
-      routerLink="/news"
-      [attr.aria-current]="category() === undefined ? 'page' : null"
-      >All</a
-    >
-    @for (name of categories; track name) {
+  <div class="filters">
+    <nav class="chips" aria-label="Filter by category">
       <a
         class="chip"
-        [routerLink]="['/news', 'category', categoryKey(name)]"
-        [attr.aria-current]="activeCategory() === name ? 'page' : null"
-        >{{ name }}</a
+        [routerLink]="commands(activeLanguage(), null)"
+        [attr.aria-current]="activeCategory() === null ? 'page' : null"
+        >All</a
       >
-    }
-  </nav>
+      @for (name of categories; track name) {
+        <a
+          class="chip"
+          [routerLink]="commands(activeLanguage(), name)"
+          [attr.aria-current]="activeCategory() === name ? 'page' : null"
+          >{{ name }}</a
+        >
+      }
+    </nav>
+    <nav class="lang-switch" aria-label="Filter by language">
+      <a
+        [routerLink]="commands(null, activeCategory())"
+        [attr.aria-current]="activeLanguage() === null ? 'page' : null"
+        >All</a
+      >
+      @for (code of languages; track code) {
+        <a
+          [routerLink]="commands(code, activeCategory())"
+          [attr.lang]="code"
+          [attr.aria-current]="activeLanguage() === code ? 'page' : null"
+          >{{ languageLabels[code] }}</a
+        >
+      }
+    </nav>
+  </div>
 
   @if (missing()) {
     <p class="empty">That page does not exist. <a routerLink="/news">Go to the latest news</a>.</p>
+  } @else if (empty()) {
+    <p class="empty">No stories here yet. <a routerLink="/news">See all news</a>.</p>
   } @else {
     @if (featured(); as post) {
       <article class="news-feature">
@@ -40,9 +58,13 @@
             [priority]="true"
           />
         </a>
-        <div>
+        <div [attr.lang]="post.language">
           <span class="label"
-            >{{ post.category }} ·
+            >{{ post.category }}
+            <span class="lang-badge" [attr.lang]="post.language">{{
+              languageLabels[post.language]
+            }}</span>
+            ·
             <time [attr.datetime]="post.publishedAt">{{
               post.publishedAt | date: 'd MMM y' : '+0530'
             }}</time></span
@@ -61,9 +83,13 @@
         @for (item of rest(); track item.id) {
           <a class="news-row" [routerLink]="['/news', item.slug]">
             <span class="tile"><app-picture [image]="item.cover" sizes="20vw" /></span>
-            <div>
+            <div [attr.lang]="item.language">
               <span class="label"
-                >{{ item.category }} ·
+                >{{ item.category }}
+                <span class="lang-badge" [attr.lang]="item.language">{{
+                  languageLabels[item.language]
+                }}</span>
+                ·
                 <time [attr.datetime]="item.publishedAt">{{
                   item.publishedAt | date: 'd MMM y' : '+0530'
                 }}</time></span
@@ -75,9 +101,6 @@
         }
       </div>
     }
-    @if (!loading() && !pageData()?.items?.length) {
-      <p class="empty">No posts here yet.</p>
-    }
   }
 
   @if (pageData(); as data) {
@@ -86,3 +109,6 @@
     }
   }
 </section>
+
+<!-- Videos come after the news: the news is what people came for. -->
+<app-video-section />

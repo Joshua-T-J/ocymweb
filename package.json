@@ -13,7 +13,8 @@
     "prewatch": "npm run content",
     "watch": "ng build --watch --configuration development",
     "test": "npm run content && npm run typecheck && npm run check:security && ng test --no-watch",
-    "typecheck": "tsc -p tsconfig.node.json"
+    "typecheck": "tsc -p tsconfig.node.json",
+    "import:sanity": "tsx scripts/import-to-sanity.ts"
   },
   "private": true,
   "packageManager": "npm@11.21.0",

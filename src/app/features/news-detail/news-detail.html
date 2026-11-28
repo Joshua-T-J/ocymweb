@@ -1,12 +1,21 @@
 @if (post(); as p) {
-  <section class="top">
-    <div class="container top__inner">
-      <a class="btn btn--ghost" routerLink="/news"><app-icon name="chevron-left" /> All news</a>
+  <section class="top top--crumbs">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/news">News</a></li>
+          <li>
+            <a [routerLink]="['/news', 'category', categoryKey(p.category)]">{{ p.category }}</a>
+          </li>
+          <li aria-current="page" [attr.lang]="p.language">{{ p.title }}</li>
+        </ol>
+      </nav>
     </div>
   </section>
-  <article class="container article section--tight">
+  <article class="container article section--tight" [attr.lang]="p.language">
     <span class="label"
-      >{{ p.category }} ·
+      >{{ p.category }} <span class="lang-badge">{{ languageLabel() }}</span> ·
       <time [attr.datetime]="p.publishedAt">{{
         p.publishedAt | date: 'd MMMM y' : '+0530'
       }}</time></span

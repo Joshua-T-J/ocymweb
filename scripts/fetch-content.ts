@@ -9,6 +9,7 @@ import {
   siteIndexSchema,
   videoSchema,
 } from '../src/app/core/content/content.schema';
+import { loadLocalEnv } from './load-env';
 import { splitSnapshot } from '../src/shared/content-split';
 import { quarantine, tooManyFailures } from '../src/shared/quarantine';
 import {
@@ -31,6 +32,8 @@ import { feedUrl, parseLatestVideos } from '../src/shared/youtube-feed';
  * stops. Individual list items (one news post, one album, one video) are skipped and reported, so
  * one editor's typo cannot block everyone else's publish.
  */
+
+loadLocalEnv();
 
 const ROOT = process.cwd();
 const CORE_OUTPUT = join(ROOT, 'src', 'content', 'content.json');

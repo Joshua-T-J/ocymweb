@@ -24,6 +24,22 @@ export const newsPost = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: 'language',
+      title: 'Language of this story',
+      description:
+        'Write each story in one language. For a story in both languages, create two separate stories.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'English', value: 'en' },
+          { title: 'മലയാളം (Malayalam)', value: 'ml' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'en',
+      validation: (r) => r.required(),
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published on',
       type: 'datetime',
@@ -72,5 +88,12 @@ export const newsPost = defineType({
   orderings: [
     { title: 'Newest first', name: 'newest', by: [{ field: 'publishedAt', direction: 'desc' }] },
   ],
-  preview: { select: { title: 'title', subtitle: 'category', media: 'cover' } },
+  preview: {
+    select: { title: 'title', category: 'category', language: 'language', media: 'cover' },
+    prepare: ({ title, category, language, media }) => ({
+      title,
+      subtitle: `${category} · ${language === 'ml' ? 'Malayalam' : 'English'}`,
+      media,
+    }),
+  },
 });

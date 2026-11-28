@@ -14,6 +14,10 @@ export const routes: Routes = [
   { path: 'news/page/:page', loadComponent: newsList },
   { path: 'news/category/:category', loadComponent: newsList },
   { path: 'news/category/:category/page/:page', loadComponent: newsList },
+  { path: 'news/language/:language', loadComponent: newsList },
+  { path: 'news/language/:language/page/:page', loadComponent: newsList },
+  { path: 'news/language/:language/category/:category', loadComponent: newsList },
+  { path: 'news/language/:language/category/:category/page/:page', loadComponent: newsList },
   {
     path: 'news/:slug',
     loadComponent: () => import('./features/news-detail/news-detail').then((m) => m.NewsDetail),
