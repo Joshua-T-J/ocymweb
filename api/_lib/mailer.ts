@@ -33,6 +33,10 @@ export class ResendMailer extends Mailer {
         text: message.text,
       }),
     });
+    if (!response.ok) {
+      // Visible in Vercel > Logs. Resend's reason (unverified domain, test-sender limit) never reaches the visitor.
+      console.error(`Resend rejected the message: HTTP ${response.status} ${await response.text()}`);
+    }
     return response.ok;
   }
 }
