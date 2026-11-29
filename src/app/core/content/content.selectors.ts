@@ -2,6 +2,8 @@ import type {
   Album,
   ChurchPhoto,
   ContentImage,
+  Coordinator,
+  CoordinatorGroup,
   Leader,
   LeaderGroup,
   NewsCategory,
@@ -68,4 +70,14 @@ export function highlightPhotos(albums: readonly Album[], count: number): Conten
     }
   }
   return picked;
+}
+
+export function groupCoordinators(
+  coordinators: readonly Coordinator[],
+): Record<CoordinatorGroup, Coordinator[]> {
+  const groups: Record<CoordinatorGroup, Coordinator[]> = { officer: [], member: [] };
+  for (const coordinator of sortByOrder(coordinators)) {
+    groups[coordinator.group].push(coordinator);
+  }
+  return groups;
 }

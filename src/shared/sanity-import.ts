@@ -100,6 +100,7 @@ export function collectImageUrls(snapshot: ContentSnapshot): string[] {
     snapshot.home.heroImage,
     ...snapshot.pillars.map((pillar) => pillar.icon),
     ...snapshot.leaders.map((leader) => leader.photo),
+    ...snapshot.coordinators.map((person) => person.photo),
     ...snapshot.churchPhotos.map((photo) => photo.image),
     ...snapshot.albums.flatMap((album) => album.photos),
     ...snapshot.news.flatMap((post) => [post.cover, ...(post.gallery ?? [])]),
@@ -182,6 +183,12 @@ export class DocumentBuilder {
         _id: id,
         _type: 'leader',
         ...leader,
+        ...(photo ? { photo: this.image(photo) } : {}),
+      })),
+      ...snapshot.coordinators.map(({ id, photo, ...person }) => ({
+        _id: id,
+        _type: 'coordinator',
+        ...person,
         ...(photo ? { photo: this.image(photo) } : {}),
       })),
       ...snapshot.churchPhotos.map(({ id, image, ...photo }) => ({

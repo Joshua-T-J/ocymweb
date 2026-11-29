@@ -176,13 +176,23 @@
       <span class="label">News</span>
       <h2 id="news-h">Latest news</h2>
     </div>
-    <a class="btn btn--ghost" routerLink="/news">All news <app-icon name="arrow-right" /></a>
-  </div>
-  <div class="grid-3">
-    @for (post of latest(); track post.id) {
-      <app-news-card [post]="post" />
+    @if (latest().length) {
+      <a class="btn btn--ghost" routerLink="/news">All news <app-icon name="arrow-right" /></a>
     }
   </div>
+  @if (latest().length) {
+    <div class="grid-3">
+      @for (post of latest(); track post.id) {
+        <app-news-card [post]="post" />
+      }
+    </div>
+  } @else {
+    <p class="empty empty--card">
+      No news has been posted yet. Follow us on
+      <a [href]="site().facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a>
+      for the latest updates.
+    </p>
+  }
 </section>
 
 <section class="container section" aria-labelledby="gal-h">

@@ -69,6 +69,32 @@ describe('DocumentBuilder', () => {
     expect(new Set(album.photos.map((photo) => photo._key)).size).toBe(album.photos.length);
   });
 
+  it('imports coordinators with their optional photo and contact details', () => {
+    const withPhoto = {
+      ...snapshot,
+      coordinators: [
+        {
+          id: 'coordinator-secretary',
+          name: 'A',
+          role: 'Secretary',
+          group: 'officer' as const,
+          order: 1,
+          phone: '+918921233481',
+          photo: { url: '/images/people/a.jpg', width: 10, height: 10, alt: 'A' },
+        },
+        { id: 'coordinator-m', name: 'B', role: 'Member', group: 'member' as const, order: 2 },
+      ],
+    };
+    const uploaded = new Map(collectImageUrls(withPhoto).map((url) => [url, `image-${url}`]));
+    expect(collectImageUrls(withPhoto)).toContain('/images/people/a.jpg');
+    const docs = new DocumentBuilder(uploaded)
+      .build(withPhoto, { includeSamples: false })
+      .filter((doc) => doc._type === 'coordinator');
+    expect(docs.map((doc) => doc._id)).toEqual(['coordinator-secretary', 'coordinator-m']);
+    expect(docs[0]?.['phone']).toBe('+918921233481');
+    expect(docs[1]?.['photo']).toBeUndefined();
+  });
+
   it('fails loudly when an image was not uploaded', () => {
     expect(() => new DocumentBuilder(new Map()).build(snapshot, { includeSamples: false })).toThrow(
       /No uploaded asset/,

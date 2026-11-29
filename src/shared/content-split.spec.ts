@@ -28,6 +28,12 @@ function bigSnapshot(posts: number, photos: number) {
 }
 
 describe('splitSnapshot', () => {
+  it('ships the coordinators in the core so the contact page needs no extra request', () => {
+    const { core } = splitSnapshot(base);
+    expect(base.coordinators.length).toBeGreaterThan(0);
+    expect(core.coordinators).toEqual(base.coordinators);
+  });
+
   it('produces a valid, small core and a valid site index', () => {
     const { core, index } = splitSnapshot(bigSnapshot(1000, 900));
     expect(coreContentSchema.safeParse(core).success).toBe(true);

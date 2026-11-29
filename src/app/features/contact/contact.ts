@@ -4,6 +4,7 @@ import { isHoneypotTripped, validateContact } from '../../../shared/contact-vali
 import { ContentStore } from '../../core/content/content.store';
 import { breadcrumbJsonLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
+import { Avatar } from '../../shared/avatar/avatar';
 import { Icon } from '../../shared/icon/icon';
 import { Picture } from '../../shared/picture/picture';
 import { PageHero } from '../../shared/page-hero/page-hero';
@@ -33,13 +34,17 @@ const EMPTY: ContactModel = {
 
 @Component({
   selector: 'app-contact',
-  imports: [FormField, Icon, PageHero, Picture],
+  imports: [Avatar, FormField, Icon, PageHero, Picture],
   templateUrl: './contact.html',
 })
 export class Contact {
   private readonly store = inject(ContentStore);
   private readonly api = inject(ContactApi);
   protected readonly site = this.store.site;
+  protected readonly team = this.store.coordinators;
+  protected readonly hasTeam = computed(
+    () => this.team().officer.length + this.team().member.length > 0,
+  );
   protected readonly photo = computed(() => this.store.parallaxPhoto()?.image);
   protected readonly status = signal<Status>('idle');
   protected readonly sent = computed(() => this.status() === 'sent');
@@ -72,7 +77,7 @@ export class Contact {
     inject(SeoService).update({
       title: 'Contact',
       description:
-        "Contact St Stephen's OCYM Pandithitta by form or phone, and find the church address.",
+        "Contact St Stephen's OCYM Pandithitta: the unit president (vicar), secretary, treasurer and committee, plus the church address and a message form.",
       path: '/contact',
       jsonLd: [breadcrumbJsonLd(crumbs, this.site())],
     });

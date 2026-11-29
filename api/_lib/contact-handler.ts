@@ -11,7 +11,7 @@ const MAX_BODY_BYTES = 8 * 1024;
 export interface ContactHandlerDeps {
   readonly mailer: Mailer;
   readonly limiter: RateLimiter;
-  /** Exact origin allowed to post, for example https://ocym-pandithitta.vercel.app */
+  /** Exact origin allowed to post, for example https://ocympandithitta.vercel.app */
   readonly allowedOrigin: string;
 }
 

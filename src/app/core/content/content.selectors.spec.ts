@@ -1,6 +1,7 @@
-import type { Album, Leader, NewsPost } from './content.schema';
+import type { Album, Coordinator, Leader, NewsPost } from './content.schema';
 import {
   highlightPhotos,
+  groupCoordinators,
   groupLeaders,
   parseNewsCategory,
   relatedNews,
@@ -33,6 +34,17 @@ describe('content selectors', () => {
     expect(groups.metropolitan.map((l) => l.id)).toEqual(['1', '2']);
     expect(groups.patron).toHaveLength(1);
     expect(groups.clergy).toEqual([]);
+  });
+
+  it('groups coordinators into office bearers and members in order', () => {
+    const people = [
+      { id: 'm', group: 'member', order: 5 },
+      { id: 'v', group: 'officer', order: 2 },
+      { id: 'p', group: 'officer', order: 1 },
+    ] as Coordinator[];
+    const groups = groupCoordinators(people);
+    expect(groups.officer.map((c) => c.id)).toEqual(['p', 'v']);
+    expect(groups.member.map((c) => c.id)).toEqual(['m']);
   });
 
   it('parses category query values safely', () => {

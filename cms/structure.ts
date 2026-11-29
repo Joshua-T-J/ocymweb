@@ -22,5 +22,6 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('album').title('Gallery albums'),
       S.documentTypeListItem('churchPhoto').title('Church photos (carousel)'),
       S.documentTypeListItem('leader').title('Spiritual leaders'),
+      S.documentTypeListItem('coordinator').title('Unit coordinators (committee)'),
       S.documentTypeListItem('pillar').title('Welcome pillars'),
     ]);

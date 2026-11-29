@@ -1,7 +1,13 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import type { CoreContent } from './content.schema';
 import { ContentSource } from './content-source';
-import { groupLeaders, pickParallaxPhoto, relatedNews, sortByOrder } from './content.selectors';
+import {
+  groupCoordinators,
+  groupLeaders,
+  pickParallaxPhoto,
+  relatedNews,
+  sortByOrder,
+} from './content.selectors';
 
 /**
  * Holds the small "core" content (site settings, home, leaders, album list, latest items) as
@@ -37,6 +43,7 @@ export class ContentStore {
   readonly highlights = computed(() => this.core().highlights);
   readonly pillars = computed(() => sortByOrder(this.core().pillars));
   readonly leaders = computed(() => groupLeaders(this.core().leaders));
+  readonly coordinators = computed(() => groupCoordinators(this.core().coordinators));
   readonly albums = computed(() => sortByOrder(this.core().albums));
   readonly churchPhotos = computed(() => sortByOrder(this.core().churchPhotos));
   readonly parallaxPhoto = computed(() => pickParallaxPhoto(this.churchPhotos()));

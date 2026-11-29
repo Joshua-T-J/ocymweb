@@ -149,3 +149,62 @@
     </div>
   </aside>
 </section>
+
+@if (hasTeam()) {
+  <section class="container section coordinators" aria-labelledby="team-h">
+    <div class="section-head">
+      <div>
+        <span class="label">Our team</span>
+        <h2 id="team-h">Unit coordinators</h2>
+      </div>
+    </div>
+    @if (team().officer.length) {
+      <h3 class="coordinators__group">Office bearers</h3>
+      <ul class="coordinator-grid">
+        @for (person of team().officer; track person.id) {
+          <li class="card coordinator">
+            <app-avatar [photo]="person.photo" size="lg" />
+            <div class="coordinator__body">
+              <span class="label">{{ person.role }}</span>
+              <h4>{{ person.name }}</h4>
+              @if (person.phone) {
+                <a class="coordinator__link" [href]="'tel:' + person.phone">
+                  <app-icon name="phone" /> {{ person.phone }}
+                </a>
+              }
+              @if (person.email) {
+                <a class="coordinator__link" [href]="'mailto:' + person.email">{{
+                  person.email
+                }}</a>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+    @if (team().member.length) {
+      <h3 class="coordinators__group">Committee members</h3>
+      <ul class="coordinator-grid coordinator-grid--compact">
+        @for (person of team().member; track person.id) {
+          <li class="card coordinator coordinator--compact">
+            <app-avatar [photo]="person.photo" size="sm" />
+            <div class="coordinator__body">
+              <span class="label">{{ person.role }}</span>
+              <h4>{{ person.name }}</h4>
+              @if (person.phone) {
+                <a class="coordinator__link" [href]="'tel:' + person.phone">
+                  <app-icon name="phone" /> {{ person.phone }}
+                </a>
+              }
+              @if (person.email) {
+                <a class="coordinator__link" [href]="'mailto:' + person.email">{{
+                  person.email
+                }}</a>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}

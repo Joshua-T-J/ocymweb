@@ -163,7 +163,7 @@ async function main(): Promise<void> {
 
   console.log(
     `Content ready from ${source}: ${core.totals.news} posts, ${core.totals.photos} photos in ` +
-      `${core.albums.length} albums, ${core.totals.videos} videos, ${core.leaders.length} leaders ` +
+      `${core.albums.length} albums, ${core.totals.videos} videos, ${core.leaders.length} leaders, ${core.coordinators.length} coordinators ` +
       `(${files.size} data files${problems.length ? `, ${problems.length} item(s) skipped` : ''}).`,
   );
 }
