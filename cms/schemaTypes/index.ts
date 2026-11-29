@@ -2,6 +2,7 @@ import { album } from './album';
 import { churchPhoto } from './churchPhoto';
 import { historyPage } from './historyPage';
 import { homePage } from './homePage';
+import { coordinator } from './coordinator';
 import { leader } from './leader';
 import { newsPost } from './newsPost';
 import { pillar } from './pillar';
@@ -14,6 +15,7 @@ export const schemaTypes = [
   historyPage,
   pillar,
   leader,
+  coordinator,
   album,
   newsPost,
   churchPhoto,

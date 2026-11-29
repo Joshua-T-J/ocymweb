@@ -1,6 +1,7 @@
 import seed from '../../../../content/content.seed.json';
 import {
   contentSnapshotSchema,
+  coordinatorSchema,
   imageSchema,
   newsPostSchema,
   richTextSchema,
@@ -38,5 +39,29 @@ describe('content schema', () => {
     expect(imageSchema.safeParse({ ...base, url: 'http://a.test/a.jpg' }).success).toBe(false);
     expect(imageSchema.safeParse({ ...base, url: 'javascript:alert(1)' }).success).toBe(false);
     expect(imageSchema.safeParse({ ...base, url: '//evil.test/a.jpg' }).success).toBe(false);
+  });
+
+  describe('coordinators', () => {
+    const base = { id: 'c1', name: 'A', role: 'Secretary', group: 'officer', order: 1 };
+
+    it('treats phone and email as optional', () => {
+      expect(coordinatorSchema.safeParse(base).success).toBe(true);
+    });
+
+    it('requires an international phone number', () => {
+      expect(coordinatorSchema.safeParse({ ...base, phone: '+918921233481' }).success).toBe(true);
+      expect(coordinatorSchema.safeParse({ ...base, phone: '8921233481' }).success).toBe(false);
+    });
+
+    it('rejects a malformed email and an unknown group', () => {
+      expect(coordinatorSchema.safeParse({ ...base, email: 'not-an-email' }).success).toBe(false);
+      expect(coordinatorSchema.safeParse({ ...base, group: 'boss' }).success).toBe(false);
+    });
+
+    it('defaults to no coordinators when the dataset has none', () => {
+      const { coordinators: _removed, ...withoutTeam } = seed as Record<string, unknown>;
+      const parsed = contentSnapshotSchema.parse(withoutTeam);
+      expect(parsed.coordinators).toEqual([]);
+    });
   });
 });

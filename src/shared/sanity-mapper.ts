@@ -18,6 +18,10 @@ export const CORE_QUERY = /* groq */ `{
     "id": _id, title, verse, reference, order,
     "icon": icon{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
   },
+  "coordinators": *[_type == "coordinator"]{
+    "id": _id, name, role, group, phone, email, order,
+    "photo": photo{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
+  },
   "leaders": *[_type == "leader"]{
     "id": _id, name, role, tagline, "group": group, order,
     "photo": photo{alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}
@@ -87,6 +91,7 @@ export function mapSanityResult(raw: SanityRaw, generatedAt: string): unknown {
     home: { ...home, aboutBody: portableTextToRichText(asBlocks(home['aboutBody'])) },
     pillars: core['pillars'],
     leaders: core['leaders'],
+    coordinators: core['coordinators'] ?? [],
     churchPhotos: core['churchPhotos'],
     history: {
       ...history,

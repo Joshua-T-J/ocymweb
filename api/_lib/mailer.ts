@@ -19,24 +19,32 @@ export class ResendMailer extends Mailer {
   }
 
   override async send(message: MailMessage): Promise<boolean> {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${this.apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: this.from,
-        to: [this.to],
-        reply_to: message.replyTo,
-        subject: message.subject,
-        text: message.text,
-      }),
-    });
-    if (!response.ok) {
-      // Visible in Vercel > Logs. Resend's reason (unverified domain, test-sender limit) never reaches the visitor.
-      console.error(`Resend rejected the message: HTTP ${response.status} ${await response.text()}`);
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${this.apiKey.trim()}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: this.from.trim(),
+          to: [this.to.trim()],
+          reply_to: message.replyTo,
+          subject: message.subject,
+          text: message.text,
+        }),
+      });
+      if (!response.ok) {
+        // Visible in Vercel > Logs. Resend's reason (unverified domain, test-sender limit) never reaches the visitor.
+        console.error(
+          `Resend rejected the message: HTTP ${response.status} ${await response.text()}`,
+        );
+      }
+      return response.ok;
+    } catch (error) {
+      // Bad header value (stray newline in the key), DNS or network failure: report as a delivery failure, not a crash.
+      console.error(`Resend request failed: ${String(error)}`);
+      return false;
     }
-    return response.ok;
   }
 }

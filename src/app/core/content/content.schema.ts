@@ -77,13 +77,17 @@ export const richTextSchema = z.array(blockSchema);
 
 const linkSchema = z.strictObject({ label: z.string().min(1), url: httpsUrl });
 
+const internationalPhone = z
+  .string()
+  .regex(/^\+[0-9]{8,15}$/, 'Use international format, e.g. +918921233481');
+
 export const siteSchema = z.strictObject({
   siteUrl: httpsUrl,
   unitName: z.string().min(1),
   tagline: z.string().min(1).max(160),
   churchName: z.string().min(1),
   addressLines: z.array(z.string().min(1)).min(1).max(6),
-  phone: z.string().regex(/^\+[0-9]{8,15}$/, 'Use international format, e.g. +918921233481'),
+  phone: internationalPhone,
   mapUrl: httpsUrl,
   facebookUrl: httpsUrl,
   youtubeUrl: httpsUrl,
@@ -128,6 +132,20 @@ export const leaderSchema = z.strictObject({
   tagline: z.string().optional(),
   group: leaderGroupSchema,
   photo: imageSchema.optional(),
+  order: z.number(),
+});
+
+export const coordinatorGroupSchema = z.enum(['officer', 'member']);
+
+/** A person on the unit committee. Contact details are optional because each person must consent. */
+export const coordinatorSchema = z.strictObject({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  role: z.string().min(1),
+  group: coordinatorGroupSchema,
+  photo: imageSchema.optional(),
+  phone: internationalPhone.optional(),
+  email: z.email().optional(),
   order: z.number(),
 });
 
@@ -213,6 +231,7 @@ export const contentSnapshotSchema = z.strictObject({
   home: homeSchema,
   pillars: z.array(pillarSchema).min(1),
   leaders: z.array(leaderSchema),
+  coordinators: z.array(coordinatorSchema).default([]),
   albums: z.array(albumSchema),
   news: z.array(newsPostSchema),
   videos: z.array(videoSchema),
@@ -227,6 +246,7 @@ export const coreContentSchema = z.strictObject({
   home: homeSchema,
   pillars: z.array(pillarSchema).min(1),
   leaders: z.array(leaderSchema),
+  coordinators: z.array(coordinatorSchema),
   churchPhotos: z.array(churchPhotoSchema),
   history: historySchema,
   albums: z.array(albumSummarySchema),
@@ -273,5 +293,7 @@ export type Video = z.infer<typeof videoSchema>;
 export type NewsSummary = z.infer<typeof newsSummarySchema>;
 export type AlbumSummary = z.infer<typeof albumSummarySchema>;
 export type ContentSnapshot = z.infer<typeof contentSnapshotSchema>;
+export type Coordinator = z.infer<typeof coordinatorSchema>;
+export type CoordinatorGroup = z.infer<typeof coordinatorGroupSchema>;
 export type CoreContent = z.infer<typeof coreContentSchema>;
 export type SiteIndex = z.infer<typeof siteIndexSchema>;

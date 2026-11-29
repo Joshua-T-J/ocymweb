@@ -88,6 +88,7 @@ export function splitSnapshot(snapshot: ContentSnapshot): SplitResult {
     home: snapshot.home,
     pillars: snapshot.pillars,
     leaders: snapshot.leaders,
+    coordinators: snapshot.coordinators,
     churchPhotos: snapshot.churchPhotos,
     history: snapshot.history,
     albums: albums.map((album) => ({

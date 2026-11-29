@@ -36,6 +36,10 @@
       {
         "label": "St Stephens Media",
         "url": "https://www.youtube.com/@stephanianmediawing"
+      },
+      {
+        "label": "OCYM Raktadhan (Kerala Blood Donors Network)",
+        "url": "https://www.ocymraktadhan.online/"
       }
     ],
     "resourceLinks": [
@@ -862,5 +866,63 @@
       }
     ]
   },
-  "videos": []
+  "videos": [],
+  "coordinators": [
+    {
+      "id": "coordinator-president",
+      "name": "Name to be added",
+      "role": "President (Vicar)",
+      "group": "officer",
+      "order": 1
+    },
+    {
+      "id": "coordinator-vice-president",
+      "name": "Name to be added",
+      "role": "Vice President",
+      "group": "officer",
+      "order": 2
+    },
+    {
+      "id": "coordinator-secretary",
+      "name": "Name to be added",
+      "role": "Secretary",
+      "group": "officer",
+      "order": 3
+    },
+    {
+      "id": "coordinator-joint-secretary",
+      "name": "Name to be added",
+      "role": "Joint Secretary",
+      "group": "officer",
+      "order": 4
+    },
+    {
+      "id": "coordinator-treasurer",
+      "name": "Name to be added",
+      "role": "Treasurer",
+      "group": "officer",
+      "order": 5
+    },
+    {
+      "id": "coordinator-member-1",
+      "name": "Name to be added",
+      "role": "Committee member",
+      "group": "member",
+      "order": 6
+    },
+    {
+      "id": "coordinator-member-2",
+      "name": "Name to be added",
+      "role": "Committee member",
+      "group": "member",
+      "order": 7
+    },
+    {
+      "id": "coordinator-member-3",
+      "name": "Name to be added",
+      "role": "Committee member",
+      "group": "member",
+      "order": 8
+    }
+  ]
 }
